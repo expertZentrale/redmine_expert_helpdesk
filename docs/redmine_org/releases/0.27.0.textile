@@ -1,0 +1,7 @@
+h3. Added
+
+* *Polish.* The user interface now also ships in Polish, using the terms of Redmine core's Polish translation, so the helpdesk reads like the screens around it. Redmine shows each user the language of their account; other languages fall back to English. Texts sent to customers are unchanged: the default autoresponder and follow-up texts and the AI answer drafts stay German.
+
+h3. Upgrade notes
+
+No migrations, no new settings, no new permissions. Replace the plugin directory and restart Redmine. If the plugin is copied into a Docker image, rebuild the image before restarting the container; a restart alone keeps running the old code.
