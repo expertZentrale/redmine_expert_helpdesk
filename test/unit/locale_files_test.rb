@@ -4,7 +4,7 @@ require File.expand_path('../../test_helper', __FILE__)
 # missing one, so a gap fails nowhere else: the page just shows an English
 # label in the middle of a translated screen.
 class HelpdeskLocaleFilesTest < ActiveSupport::TestCase
-  LOCALES = %w(en de es fr it pt pt-BR).freeze
+  LOCALES = %w(en de es fr it pl pt pt-BR).freeze
   DIR = File.expand_path('../../../config/locales', __FILE__)
 
   def test_the_plugin_ships_exactly_these_locales

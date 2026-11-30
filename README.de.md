@@ -2145,8 +2145,8 @@ Test-ServicePrincipalAuthorization -Identity <object-id> -Resource "sales@exampl
 
 ## Sprachen
 
-Die Oberfläche gibt es auf Englisch, Deutsch, Spanisch, Französisch, Italienisch und Portugiesisch
-(`en`, `de`, `es`, `fr`, `it`, `pt`, `pt-BR`). Redmine zeigt jedem Benutzer die Sprache aus seinem
+Die Oberfläche gibt es auf Englisch, Deutsch, Spanisch, Französisch, Italienisch, Polnisch und Portugiesisch
+(`en`, `de`, `es`, `fr`, `it`, `pl`, `pt`, `pt-BR`). Redmine zeigt jedem Benutzer die Sprache aus seinem
 Konto oder die Standardsprache unter *Administration » Konfiguration » Anzeige*; für jede andere
 Sprache fällt es auf Englisch zurück. Diese Dokumentation gibt es auf Englisch und Deutsch.
 

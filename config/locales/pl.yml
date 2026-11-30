@@ -1,0 +1,932 @@
+pl:
+  label_helpdesk: Helpdesk
+  # Distinct display names so the module/tab don't clash with RedmineUP
+  # redmine_contacts_helpdesk (which also shows "Helpdesk").
+  label_expert_helpdesk: expert Helpdesk
+  project_module_helpdesk: expert Helpdesk
+  permission_manage_helpdesk: Zarządzanie skrzynkami pocztowymi helpdesku
+  permission_fetch_helpdesk_mail: Pobieranie poczty helpdesku
+  permission_send_helpdesk_reply: Wysyłanie odpowiedzi do klientów
+  permission_view_helpdesk_info: Podgląd informacji o kliencie
+
+  label_helpdesk_tenant_id: Tenant ID (identyfikator katalogu)
+  label_helpdesk_client_id: Client ID (identyfikator aplikacji)
+  label_helpdesk_client_secret: Klucz tajny klienta (client secret)
+  label_helpdesk_fetch_api_key: Klucz API do globalnego pobierania poczty
+  label_helpdesk_sla_api_key: Klucz API do sprawdzania SLA
+  label_helpdesk_azure_hints: Wskazówki dotyczące rejestracji aplikacji w Azure
+  text_helpdesk_fetch_api_key_info: Zabezpiecza endpoint /helpdesk/fetch_all. Puste = endpoint wyłączony.
+  text_helpdesk_sla_api_key_info: Zabezpiecza endpoint /helpdesk/sla_check. Puste = endpoint wyłączony.
+
+  label_helpdesk_mailbox_new: Nowa skrzynka pocztowa
+  label_helpdesk_mailbox_edit: Edytuj skrzynkę pocztową
+  field_helpdesk_mailbox_address: Adres skrzynki
+  field_helpdesk_source_folder: Folder źródłowy
+  field_helpdesk_processed_folder: Folder przetworzonych
+  field_helpdesk_skipped_folder: Folder pominiętych
+  field_helpdesk_failed_folder: Folder błędnych
+  field_helpdesk_sent_folder: Folder wysłanych
+  field_helpdesk_enabled: Włączona
+  field_helpdesk_last_fetched_at: Ostatnie pobranie
+  field_helpdesk_last_error: Ostatni błąd
+  field_helpdesk_unknown_user_mode: Nieznani nadawcy
+  field_helpdesk_suppress_notifications: Wyłącz powiadomienia Redmine
+  text_helpdesk_processed_folder_info: Przetworzone wiadomości są przenoszone do tego folderu. Puste = wiadomości zostają w folderze źródłowym (ryzyko ponownego przetworzenia).
+  text_helpdesk_skipped_folder_info: Pominięte wiadomości (czarna lista, reguły ignorowania, filtr autoodpowiedzi) trafiają tutaj. Puste = ten sam folder co „Przetworzone”.
+  text_helpdesk_failed_folder_info: Wiadomości, których przetwarzanie zakończyło się błędem, trafiają tutaj. Puste = ten sam folder co „Przetworzone”.
+  text_helpdesk_suppress_notifications_info: Zapobiega wysyłaniu klientom zdublowanych wiadomości, gdy autoresponder jest aktywny.
+
+  # --- Mail provider (IMAP/SMTP) --------------------------------------------
+  field_helpdesk_provider: Dostawca poczty
+  label_helpdesk_provider_graph: "Microsoft 365 (Graph API)"
+  label_helpdesk_provider_imap: "IMAP / SMTP"
+  text_helpdesk_provider_info: "Graph korzysta z centralnej rejestracji aplikacji w Azure. IMAP/SMTP działa z Google Workspace, lokalnym Exchange, własnymi serwerami (Dovecot, Zimbra) i u każdego dostawcy hostingu."
+  field_helpdesk_credentials_source: Dane logowania
+  label_helpdesk_credentials_global: Z ustawień wtyczki
+  label_helpdesk_credentials_mailbox: Osobne dla tej skrzynki
+  text_helpdesk_credentials_source_info: "Skrzynka używa albo globalnych danych logowania, albo własnych – puste pola nigdy nie są uzupełniane z drugiego źródła."
+  field_helpdesk_auth_method: Uwierzytelnianie
+  label_helpdesk_auth_oauth2: "OAuth2 (zalecane)"
+  label_helpdesk_auth_password: Nazwa użytkownika i hasło
+  text_helpdesk_auth_password_info: "Tylko dla serwerów bez OAuth2. Microsoft 365 nie akceptuje już uwierzytelniania podstawowego."
+  field_helpdesk_oauth_grant: Przepływ OAuth2
+  label_helpdesk_grant_client_credentials: "Tylko aplikacja (bez zgody użytkownika)"
+  label_helpdesk_grant_authorization_code: "Jednorazowa zgoda (refresh token)"
+  label_helpdesk_grant_jwt_bearer: "Konto usługi (podpisana asercja)"
+  field_helpdesk_oauth_preset: Szablon
+  label_helpdesk_preset_microsoft: Microsoft 365
+  label_helpdesk_preset_google: Google Workspace / Gmail
+  label_helpdesk_preset_generic: Inny / własny serwer
+  field_helpdesk_oauth_tenant_id: Tenant ID
+  field_helpdesk_oauth_client_id: Client ID
+  field_helpdesk_oauth_client_secret: Klucz tajny klienta (client secret)
+  field_helpdesk_oauth_authorize_url: URL autoryzacji
+  field_helpdesk_oauth_token_url: URL tokenu
+  field_helpdesk_oauth_scope: Zakres (scope)
+  field_helpdesk_oauth_sa_email: Adres konta usługi
+  field_helpdesk_oauth_sa_key: Klucz konta usługi (PEM)
+  label_helpdesk_imap_settings: "Poczta przychodząca (IMAP)"
+  label_helpdesk_smtp_settings: "Poczta wychodząca (SMTP)"
+  label_helpdesk_oauth_settings: Uwierzytelnianie
+  field_helpdesk_imap_host: Serwer IMAP
+  field_helpdesk_imap_port: Port IMAP
+  field_helpdesk_imap_security: Szyfrowanie IMAP
+  field_helpdesk_imap_username: Użytkownik IMAP
+  field_helpdesk_imap_verify_ssl: Weryfikuj certyfikat IMAP
+  field_helpdesk_imap_unseen_only: Pobieraj tylko nieprzeczytane wiadomości
+  field_helpdesk_imap_timeout: Limit czasu (sekundy)
+  field_helpdesk_smtp_host: Serwer SMTP
+  field_helpdesk_smtp_port: Port SMTP
+  field_helpdesk_smtp_security: Szyfrowanie SMTP
+  field_helpdesk_smtp_username: Użytkownik SMTP
+  field_helpdesk_smtp_verify_ssl: Weryfikuj certyfikat SMTP
+  field_helpdesk_mail_password: Hasło
+  label_helpdesk_security_ssl: "SSL/TLS"
+  label_helpdesk_security_starttls: STARTTLS
+  label_helpdesk_security_plain: "Bez szyfrowania (niezalecane)"
+  text_helpdesk_imap_username_info: "Puste = używany jest adres skrzynki."
+  text_helpdesk_imap_unseen_only_info: "Dla konfiguracji, w których przetworzonych wiadomości nie można przenieść do innego folderu."
+  text_helpdesk_verify_ssl_info: "Wyłączaj tylko dla certyfikatów samopodpisanych w zaufanej sieci."
+  text_helpdesk_secret_blank_info: "Pozostaw puste, aby zachować zapisaną wartość; wpisz \"-\", aby ją usunąć."
+  text_helpdesk_gmail_labels_info: "Gmail odwzorowuje foldery na etykiety; przeniesienie wiadomości zmienia jej etykietę."
+  text_helpdesk_expunge_fallback_warning: "Serwery bez obsługi MOVE i UIDPLUS wykonują expunge na całym folderze źródłowym, co usuwa także inne wiadomości już oznaczone jako usunięte."
+  label_helpdesk_oauth_connect: Połącz
+  label_helpdesk_oauth_reconnect: Połącz ponownie
+  label_helpdesk_oauth_connected_since: "Połączono od %{date}"
+  label_helpdesk_oauth_not_connected: Jeszcze nie połączono
+  label_helpdesk_oauth_callback_url: URL wywołania zwrotnego (callback)
+  text_helpdesk_oauth_callback_url_info: "Zarejestruj dokładnie ten URL jako redirect URI u swojego dostawcy tożsamości."
+  label_helpdesk_test_connection: Testuj połączenie
+  button_helpdesk_copy_error: Kopiuj komunikat
+  notice_helpdesk_error_copied: Skopiowano
+  label_helpdesk_default_mail_credentials: "Centralny dostęp do poczty (rejestracja aplikacji)"
+  label_helpdesk_api_keys: "Klucze API dla endpointów cron"
+  label_helpdesk_logging: "Logowanie"
+  label_helpdesk_ai_log_level: "Poziom logowania diagnostyki AI"
+  text_helpdesk_ai_log_level_info: "Poziom ważności wpisów diagnostycznych AI (długość wejścia, decyzje o pominięciu); 'off' je wycisza. Wpis jest zawsze zapisywany: jeśli Rails loguje na wyższym poziomie (w produkcji domyślnie info), zostaje podniesiony do tego poziomu, a jego pierwotny poziom zostaje w prefiksie. Błędy AI są logowane zawsze."
+  label_helpdesk_mail_log_level: "Poziom logowania wysłanych wiadomości"
+  text_helpdesk_mail_log_level_info: "Każda wiadomość wysłana przez helpdesk (odpowiedź, wiadomość początkowa, autoresponder, powiadomienie SLA) jest logowana wraz z użytym transportem. Nieudane wysyłki są zawsze logowane jako błędy."
+  text_helpdesk_default_preset_info: "Określa, które z poniższych pól są potrzebne. Skrzynki ustawione na \"Z ustawień wtyczki\" dziedziczą to ustawienie."
+  text_helpdesk_global_app_registration_info: "Jedna rejestracja dla wszystkiego: korzystają z niej skrzynki Graph oraz skrzynki IMAP/SMTP z OAuth2."
+  text_helpdesk_default_host_info: "Używany, gdy skrzynka ma puste pole serwera. Nazwany szablon zawsze ma pierwszeństwo."
+  text_helpdesk_default_oauth_urls_info: "Potrzebne tylko dla własnych serwerów – Microsoft i Google dostarczają je w swoim szablonie."
+  label_helpdesk_transport_provider: "Backend skrzynki (Graph lub jej własny serwer SMTP)"
+  notice_helpdesk_connection_ok: Połączenie udane.
+  notice_helpdesk_oauth_connected: Skrzynka została połączona.
+  error_helpdesk_connection_failed: "Połączenie nieudane: %{message}"
+  error_helpdesk_imap_auth_failed: Logowanie IMAP nieudane
+  error_helpdesk_smtp_auth_failed: Logowanie SMTP nieudane
+  error_helpdesk_imap_no_auth_mechanism: "Serwer odrzuca LOGIN i nie oferuje też mechanizmu PLAIN ani LOGIN. Sprawdź ustawienie szyfrowania – wiele serwerów przyjmuje hasło tylko przez TLS."
+  error_helpdesk_smtp_no_auth_mechanism: "Serwer nie oferuje żadnego użytecznego mechanizmu hasła (PLAIN, LOGIN, CRAM-MD5). Sprawdź ustawienie szyfrowania."
+  error_helpdesk_oauth_state_invalid: Nieprawidłowe lub wygasłe żądanie autoryzacji.
+  error_helpdesk_oauth_reauth_required: Dostęp został cofnięty – połącz skrzynkę ponownie.
+  error_helpdesk_oauth_token_failed: Nie udało się uzyskać tokenu OAuth2
+  error_helpdesk_oauth_no_refresh_token: "Dostawca tożsamości nie zwrócił refresh tokenu. Sprawdź zakres (Google wymaga access_type=offline)."
+  error_helpdesk_secret_undecryptable: "Nie można odszyfrować zapisanego sekretu – prawdopodobnie zmienił się secret_key_base. Wprowadź go ponownie."
+  error_helpdesk_provider_not_configured: Dostawca poczty nie jest w pełni skonfigurowany.
+  error_helpdesk_missing_parameters: Brak parametrów.
+  error_helpdesk_access_denied: Odmowa dostępu.
+
+  label_helpdesk_reopen: Status po odpowiedzi klienta
+  field_helpdesk_reopen_status: Status (zagadnienie zamknięte)
+  text_helpdesk_reopen_status_info: Status ustawiany w zamkniętym zagadnieniu po otrzymaniu nowej odpowiedzi klienta. Puste = zagadnienie pozostaje zamknięte.
+  field_helpdesk_open_reply_status: Status (zagadnienie otwarte)
+  text_helpdesk_open_reply_status_info: Status ustawiany w otwartym zagadnieniu po otrzymaniu nowej odpowiedzi klienta. Puste = status bez zmian.
+  field_helpdesk_reopen_max_age_days: Maks. wiek (dni)
+  text_helpdesk_reopen_max_age_days_info: Jeśli zagadnienie było ostatnio aktualizowane dawniej niż podana liczba dni, zamiast ponownego otwarcia tworzone jest nowe zagadnienie. Puste = bez limitu wieku.
+  label_helpdesk_defaults: Domyślne wartości dla nowych zgłoszeń
+  label_helpdesk_unknown_user_accept: Akceptuj (anonimowo)
+  label_helpdesk_unknown_user_create: Utwórz konto użytkownika
+  label_helpdesk_unknown_user_ignore: Ignoruj
+
+  label_helpdesk_filter: Filtr nadawców
+  field_helpdesk_allow_list: Biała lista
+  field_helpdesk_deny_list: Czarna lista
+  text_helpdesk_allow_list_info: Jeden adres lub domena w wierszu. Jeśli ustawione, dozwoleni są tylko ci nadawcy.
+  text_helpdesk_deny_list_info: Jeden adres lub domena w wierszu. Wiadomości od tych nadawców są odrzucane.
+
+  label_helpdesk_auto_reply_filter: Filtr autoodpowiedzi
+  field_helpdesk_auto_reply_filter_enabled: Filtr autoodpowiedzi włączony
+  text_helpdesk_auto_reply_filter_info: "Wykrywa i ignoruje wiadomości generowane automatycznie (nieobecność w biurze, autoodpowiedzi) na podstawie typowych nagłówków (auto-submitted, x-auto-response-suppress, x-autorespond, precedence: bulk/list/junk itd.)."
+  field_helpdesk_auto_reply_sender_whitelist: Wyjątki dla nadawców
+  text_helpdesk_auto_reply_sender_whitelist_info: "Jeden adres lub domena w wierszu. Autoodpowiedzi od tych nadawców będą mimo to przetwarzane."
+  field_helpdesk_auto_reply_header_whitelist: Wyjątki dla nagłówków
+  text_helpdesk_auto_reply_header_whitelist_info: "Jedna para nagłówek-wartość w wierszu (format: \"Header-Name: Value\" lub \"Header-Name: *\"). Wiadomości zawierające jeden z tych nagłówków będą przetwarzane mimo oznak autoodpowiedzi."
+
+  label_helpdesk_autoresponder: Autoresponder
+  field_helpdesk_autoresponder_enabled: Autoresponder włączony
+  field_helpdesk_autoresponder_subject: Temat
+  field_helpdesk_autoresponder_body: Treść
+  text_helpdesk_macros_info: 'Dostępne makra: {{issue.id}}, {{issue.subject}}, {{issue.url}}, {{issue.status}}, {{issue.priority}}, {{issue.tracker}}, {{issue.author}}, {{issue.assignee}}, {{issue.category}}, {{issue.version}}, {{issue.start_date}}, {{issue.due_date}}, {{issue.created_on}}, {{issue.updated_on}}, {{issue.done_ratio}}, {{issue.description}}, {{issue.parent_id}}, {{contact.name}}, {{contact.email}}, {{user.name}}, {{user.firstname}}, {{user.lastname}}, {{user.login}}, {{user.mail}}, {{project.name}}, {{project.identifier}}. Włączone pola niestandardowe zagadnień są dostępne jako {{issue.cf.<name>}} lub {{issue.cf.<id>}}. Starszy zapis ({{ticket_id}}, {{contact_name}}, ...) nadal działa.'
+  field_helpdesk_smtp_from_address: 'Nadpisanie nadawcy (From)'
+  text_helpdesk_smtp_from_address_info: 'Opcjonalne. Puste = wysyłka jako adres skrzynki. Używane tylko, gdy odpowiedzi idą przez własną konfigurację SMTP Redmine; Graph i własny serwer SMTP skrzynki uwierzytelniają się jako skrzynka i odrzucają obcego nadawcę. Serwer pośredniczący musi mieć prawo wysyłać w imieniu tego adresu (SPF/DMARC).'
+  field_helpdesk_smtp_reply_to_mailbox: 'Ustaw Reply-To na adres skrzynki'
+  text_helpdesk_smtp_reply_to_mailbox_info: 'Domyślnie wyłączone. Zostaw wyłączone, gdy poczta na adres nadawcy i tak trafia do tej skrzynki – np. lista dystrybucyjna, której jedynym członkiem jest ta skrzynka; Reply-To ujawniłby wtedy tylko adres wewnętrzny. Włącz, gdy poczta na adres nadawcy nie dociera do tej skrzynki – inaczej odpowiedzi klientów nigdy nie wrócą do zgłoszenia.'
+  error_helpdesk_invalid_from_address: 'nie jest prawidłowym adresem e-mail'
+  label_helpdesk_macros: 'Makra'
+  label_helpdesk_macros_more: 'więcej makr'
+  label_helpdesk_macros_custom_fields: 'Pola niestandardowe'
+  label_helpdesk_macro_name: 'Makro'
+  label_helpdesk_macro_custom_fields: 'Pola niestandardowe jako makra'
+  text_helpdesk_macro_custom_fields_info: 'Jako makra {{issue.cf.*}} można używać tylko wybranych tu pól niestandardowych zagadnień. Szablony są wysyłane do klientów, więc pola wewnętrzne pozostają niedostępne, dopóki nie zostaną włączone. Dodatkowo obowiązuje widoczność pól w Redmine: pole, którego odpowiadający agent nie widzi, jest wstawiane jako puste.'
+  text_helpdesk_macro_custom_fields_none: 'W tym Redmine nie zdefiniowano żadnych pól niestandardowych zagadnień.'
+  note_helpdesk_autoresponder_sent: 'Automatyczną odpowiedź wysłano do %{email}.'
+  label_helpdesk_message_plural: 'Wiadomości helpdesku'
+
+  label_helpdesk_phishtank: 'PhishTank (wykrywanie phishingu)'
+  field_helpdesk_phishtank_enabled: 'Włącz integrację z PhishTank'
+  field_helpdesk_phishtank_app_key: 'Klucz aplikacji PhishTank (opcjonalny)'
+  field_helpdesk_phishtank_interval_hours: 'Interwał pobierania (godziny)'
+  text_helpdesk_phishtank_info: 'Sprawdza linki w przychodzących wiadomościach w bazie PhishTank. Sprawdzanie trzeba dodatkowo włączyć w każdym projekcie.'
+  text_helpdesk_phishtank_app_key_info: 'Bez klucza używany jest anonimowy endpoint (ostrzejszy limit zapytań).'
+  field_helpdesk_phishtank_feed_url: 'URL feedu'
+  text_helpdesk_phishtank_feed_url_info: 'Symbol {key} jest zastępowany kluczem aplikacji; bez klucza segment "/{key}" jest usuwany.'
+  text_helpdesk_phishtank_interval_info: 'Pobieranie odbywa się automatycznie podczas pobierania poczty (fetch_all), najwyżej raz na interwał. Minimum: 1 godzina.'
+  field_helpdesk_phishing_database_enabled: 'Włącz feed Phishing.Database'
+  field_helpdesk_phishing_database_feed_url: 'URL feedu Phishing.Database'
+  text_helpdesk_phishing_database_info: 'Dodatkowy feed społecznościowy (github.com/Phishing-Database) z aktywnymi adresami phishingowymi; klucz nie jest wymagany.'
+  text_helpdesk_phishing_source_status: 'Kopia %{source}: %{count} URL-i, ostatni import: %{last_import}'
+  notice_helpdesk_phishing_sync_done: 'Synchronizacja feedów phishingowych zakończona: zaimportowano URL-e: %{summary}.'
+  error_helpdesk_phishing_sync_failed: 'Synchronizacja feedów phishingowych nieudana: %{message}'
+  field_helpdesk_phishing_check_enabled: 'Włącz sprawdzanie phishingu w tym projekcie'
+  text_helpdesk_phishing_check_info: 'Linki w przychodzących wiadomościach są sprawdzane w kopii bazy PhishTank (łącznie z rozwijaniem linków Microsoft SafeLinks).'
+  field_helpdesk_phishing_action: 'Działanie po wykryciu phishingu'
+  label_helpdesk_phishing_action_neutralize: 'Unieszkodliw linki (zgłoszenie jest tworzone)'
+  label_helpdesk_phishing_action_quarantine: 'Poddaj wiadomość kwarantannie (bez zgłoszenia)'
+  note_helpdesk_phishing_links_removed: 'Ostrzeżenie: z tej wiadomości usunięto znane adresy phishingowe (liczba: %{count}):'
+  text_helpdesk_phishing_link_removed: 'LINK USUNIĘTY – podejrzenie phishingu (%{source})'
+  text_helpdesk_phishing_warning_banner: 'OSTRZEŻENIE: Ta wiadomość zawierała znane linki phishingowe, które zostały usunięte. Nie klikaj żadnych linków ani nie wprowadzaj żadnych danych!'
+  text_helpdesk_phishing_suspicion_banner: 'UWAGA: Ta wiadomość zawiera zamaskowane linki (przekierowanie, skracacz adresów lub niezgodny tekst linku). Nie klikaj linków bez zastanowienia!'
+  text_helpdesk_phishing_suspicion_redirect: 'UWAGA: link przekierowujący – rzeczywisty cel: %{target}'
+  text_helpdesk_phishing_suspicion_shortener: 'UWAGA: skracacz adresów – rzeczywisty cel nieznany'
+  text_helpdesk_phishing_suspicion_anchor: 'UWAGA: tekst linku i jego cel się różnią (%{detail})'
+  note_helpdesk_phishing_suspicions: 'Ostrzeżenie: w tej wiadomości oznaczono zamaskowane linki (liczba: %{count}):'
+  button_helpdesk_phishtank_sync: 'Pobierz feedy phishingowe teraz'
+  text_helpdesk_phishtank_sync_confirm: 'Pobieranie może potrwać kilka minut. Kontynuować?'
+  error_helpdesk_phishtank_disabled: 'Integracja z PhishTank jest wyłączona. Najpierw ją włącz i zapisz.'
+  label_helpdesk_legacy_import: 'Import z redmine_contacts'
+  text_helpdesk_legacy_import_info: 'Baza danych zawiera kontakty ze starej wtyczki redmine_contacts / redmine_contacts_helpdesk (tabele contacts, contacts_projects, helpdesk_tickets) – liczba: %{count}. Import przenosi kontakty dla każdego projektu i łączy stare zagadnienia na podstawie wiarygodnego przypisania klientów z helpdesk_tickets, aby pojawiła się w nich karta klienta. Poprawne istniejące powiązania są pomijane, a błędne syntetyczne powiązania z wcześniejszych importów – naprawiane.'
+  button_helpdesk_legacy_import: 'Importuj kontakty teraz'
+  text_helpdesk_legacy_import_confirm: 'Zaimportować kontakty i powiązania zagadnień z redmine_contacts? Operacja jest idempotentna (można ją bezpiecznie powtarzać).'
+  notice_helpdesk_legacy_import_done: 'Import zakończony: utworzone kontakty: %{created}, już istniejące: %{existing}, powiązane zagadnienia: %{links}, naprawione powiązania: %{repaired}, pominięte zagadnienia: %{skipped}.'
+  error_helpdesk_legacy_import_no_data: 'Nie znaleziono starych danych (brak tabeli contacts lub jest pusta).'
+  error_helpdesk_legacy_import_failed: 'Import nieudany: %{message}'
+  label_helpdesk_legacy_import_select: 'Wybierz projekty do importu'
+  text_helpdesk_legacy_import_select_info: 'Wybierz, z których projektów zaimportować stare kontakty. Nieużywane stare projekty możesz pozostawić niezaznaczone. Liczba w nawiasie to liczba starych kontaktów w danym projekcie.'
+  label_helpdesk_legacy_select_all: 'Zaznacz wszystkie'
+  label_helpdesk_legacy_no_project: '(bez przypisania do projektu)'
+  label_helpdesk_legacy_deleted_project: '(usunięty projekt #%{id})'
+  label_helpdesk_legacy_with_issues: 'z zagadnieniami'
+  label_helpdesk_legacy_without_issues: 'bez zagadnień'
+  error_helpdesk_legacy_import_no_selection: 'Wybierz co najmniej jeden projekt.'
+  text_helpdesk_legacy_fix_info: 'Baza danych zawiera załączniki (oryginalne wiadomości jako EML), które nadal są przypięte do starego kontenera HelpdeskTicket, przez co nie widać ich w zagadnieniach – liczba: %{count}. Naprawa przypina je z powrotem do właściwego zagadnienia i łączy jako oryginalną wiadomość.'
+  button_helpdesk_legacy_fix: 'Napraw załączniki EML teraz'
+  text_helpdesk_legacy_fix_confirm: 'Przypiąć stare załączniki z powrotem do ich zagadnień? Operacja jest idempotentna (można ją bezpiecznie powtarzać).'
+  notice_helpdesk_legacy_fix_done: 'Naprawa zakończona: przypięte załączniki: %{fixed}, osierocone (brak pasującego zgłoszenia): %{orphaned}, ustawione powiązania z oryginalną wiadomością: %{linked}.'
+  error_helpdesk_legacy_fix_no_data: 'Nie znaleziono starych załączników (container_type HelpdeskTicket).'
+  label_helpdesk_legacy_run_queued: 'W kolejce – przebieg zaraz się rozpocznie …'
+  label_helpdesk_legacy_run_running: 'Działa w tle. Możesz opuścić tę stronę; przebieg będzie kontynuowany.'
+  label_helpdesk_legacy_run_started: 'Uruchomiono %{time}, użytkownik: %{user}'
+  label_helpdesk_legacy_run_requested: 'Zlecono %{time}, użytkownik: %{user}'
+  label_helpdesk_legacy_run_active_link: 'Przebieg w toku – pokaż status'
+  label_helpdesk_legacy_run_last_link: 'Wynik ostatniego przebiegu'
+  label_helpdesk_legacy_back_to_settings: 'Powrót do ustawień wtyczki'
+  label_helpdesk_legacy_phase_contacts: 'Kontakty'
+  label_helpdesk_legacy_phase_issues: 'Powiązania zagadnień'
+  label_helpdesk_legacy_phase_attachments: 'Ponowne przypinanie załączników'
+  label_helpdesk_legacy_phase_messages: 'Łączenie oryginalnych wiadomości'
+  label_helpdesk_legacy_attachments_select: 'Załączniki EML: wybierz projekty'
+  button_helpdesk_legacy_attachments: 'Zarządzaj załącznikami EML'
+  text_helpdesk_legacy_attachments_select_info: 'Wybierz projekty do przetworzenia. „Napraw załączniki EML” przenosi oryginalne wiadomości, które nadal wiszą przy starym zgłoszeniu redmine_contacts_helpdesk, do zagadnienia Redmine, aby były tam widoczne. Pomiń projekty, które nadal korzystają z helpdesku RedmineUP – on znajduje wiadomość tylko przy własnym zgłoszeniu.'
+  text_helpdesk_legacy_restore_info: 'Helpdesk RedmineUP jest zainstalowany. „Oddaj do RedmineUP” cofa naprawę dla wybranych projektów: każda oryginalna wiadomość (message.eml) wraca do swojego zgłoszenia RedmineUP, więc helpdesk RedmineUP znów ją pokazuje. Przenoszone są tylko jednoznaczne przypadki – zagadnienie ma dokładnie jedno zgłoszenie RedmineUP i jeden plik message.eml, a to zgłoszenie nie ma jeszcze żadnej wiadomości. Link „Original-Mail” tej wtyczki działa w obu przypadkach.'
+  text_helpdesk_legacy_restore_hint: 'Projekty, które nadal korzystają z helpdesku RedmineUP, mogą po naprawie odzyskać swoje oryginalne wiadomości.'
+  label_helpdesk_legacy_fixable_count: 'Do przypięcia do zagadnienia: %{count}'
+  label_helpdesk_legacy_restorable_count: 'Do oddania do RedmineUP: %{count}'
+  button_helpdesk_legacy_restore: 'Oddaj do RedmineUP'
+  text_helpdesk_legacy_restore_confirm: 'Przenieść oryginalne wiadomości wybranych projektów z powrotem do ich zgłoszeń RedmineUP?'
+  notice_helpdesk_legacy_restore_done: 'Gotowe: oryginalne wiadomości oddane do zgłoszeń RedmineUP: %{restored}.'
+  error_helpdesk_legacy_restore_unavailable: 'Helpdesk RedmineUP (redmine_contacts_helpdesk) nie jest zainstalowany – nie ma dokąd oddać wiadomości.'
+  label_helpdesk_legacy_phase_restore: 'Oddawanie wiadomości do RedmineUP'
+  notice_helpdesk_legacy_run_already_active: 'Import lub naprawa już trwa. Wyświetlany jest jego status.'
+  error_helpdesk_legacy_run_stale: 'Przebieg od ponad godziny nie zgłosił postępu i prawdopodobnie został przerwany (np. przez restart). Można go bezpiecznie uruchomić ponownie – import jest idempotentny.'
+  label_helpdesk_contact_search: 'Szukaj (nazwa, e-mail, firma)'
+  label_helpdesk_received_from: 'Otrzymano od'
+  text_helpdesk_multi_recipients_hint: 'Kilka adresów rozdziel przecinkami'
+  label_helpdesk_sent_to: 'Wysłano do'
+  label_helpdesk_sent_on: 'Wysłano'
+  label_helpdesk_recipients_to: 'Do'
+  label_helpdesk_recipients_cc: 'DW'
+  label_helpdesk_recipients_own_mailbox: 'ta skrzynka'
+
+  label_helpdesk_sla: 'SLA'
+  field_helpdesk_sla_enabled: 'Włącz SLA'
+  text_helpdesk_sla_enabled_info: 'Dotyczy tylko zgłoszeń utworzonych po włączeniu. Czas liczy się wyłącznie w godzinach pracy.'
+  field_helpdesk_sla_reaction_minutes: 'Czas reakcji (minuty)'
+  field_helpdesk_sla_solution_minutes: 'Czas rozwiązania (minuty)'
+  text_helpdesk_sla_minutes_info: 'Minuty robocze (w godzinach pracy). Puste = brak celu.'
+  field_helpdesk_sla_work_days: 'Dni robocze'
+  field_helpdesk_sla_work_hours: 'Godziny pracy'
+  text_helpdesk_sla_work_hours_info: 'Format GG:MM, np. 08:00 do 17:00.'
+  label_helpdesk_sla_priorities: 'Cele dla priorytetów (opcjonalnie)'
+  text_helpdesk_sla_priorities_info: 'Puste pola używają domyślnych wartości projektu.'
+  field_helpdesk_sla_notify_enabled: 'Powiadamiaj o przekroczeniu'
+  field_helpdesk_sla_notify_email: 'E-mail eskalacyjny'
+  text_helpdesk_sla_notify_email_info: 'Dodatkowy adres (np. osoby odpowiedzialnej za eskalacje); powiadamiany podczas sprawdzania SLA w cyklu pobierania poczty.'
+  field_helpdesk_sla_notify_user: 'Powiadom użytkownika'
+  label_helpdesk_sla_reaction: 'Reakcja'
+  label_helpdesk_sla_solution: 'Rozwiązanie'
+  label_helpdesk_sla_met: 'dotrzymane'
+  label_helpdesk_sla_running: 'w toku'
+  label_helpdesk_sla_warning: 'ostrzeżenie'
+  label_helpdesk_sla_breached: 'przekroczone'
+  label_helpdesk_sla_breached_done: 'zakończone, cel przekroczony'
+  label_helpdesk_sla_due_at: 'termin: %{time}'
+  label_helpdesk_sla_reaction_col: 'SLA reakcja'
+  label_helpdesk_sla_solution_col: 'SLA rozwiązanie'
+  label_helpdesk_awaiting_agent_col: 'Oczekuje na odpowiedź'
+  label_helpdesk_awaiting_yes: 'Oczekuje na odpowiedź'
+  label_helpdesk_awaiting_no: 'Odpowiedziano'
+  label_helpdesk_awaiting_reply: 'Klient odpowiedział'
+  label_helpdesk_awaiting_reopen: 'Otwarte ponownie'
+  label_helpdesk_awaiting_count: 'Zgłoszenia oczekujące na odpowiedź: %{count}'
+  label_helpdesk_awaiting_show_all: 'Pokaż wszystkie'
+  field_helpdesk_awaiting_agent_enabled: 'Oznaczaj zgłoszenia oczekujące na odpowiedź'
+  text_helpdesk_awaiting_agent_enabled_info: 'Oznacza zgłoszenie, gdy klient odpowie e-mailem lub zamknięte zgłoszenie zostanie ponownie otwarte. Oznaczenie znika, gdy agent doda publiczną odpowiedź lub zamknie zgłoszenie.'
+  label_helpdesk_experimental: 'Eksperymentalne'
+  text_helpdesk_experimental_warning: 'Te przełączniki zmieniają sposób dopasowywania przychodzącej poczty do zgłoszeń lub doręczania odpowiedzi. Wypróbuj je najpierw w jednym projekcie i sprawdź wyniki, zanim zaczniesz na nich polegać.'
+  field_helpdesk_thread_scope_enabled: 'Dopasowuj odpowiedzi tylko w obrębie projektu skrzynki'
+  text_helpdesk_thread_scope_enabled_info: 'Wiadomość kontynuuje zgłoszenie tylko wtedy, gdy należy ono do projektu skrzynki odbiorczej (lub zostało przez nią otwarte i później przeniesione). Numery zgłoszeń i odwołania do wiadomości z innych projektów są ignorowane: wiadomość staje się tu nowym zgłoszeniem, powiązanym z tamtym. Wyłączone: jak dotąd wygrywa odwołanie do dowolnego zgłoszenia w dowolnym projekcie.'
+  label_helpdesk_inline_images: 'Osadzone obrazy'
+  field_helpdesk_inline_images_enabled: 'Pokazuj osadzone obrazy w zgłoszeniu'
+  text_helpdesk_inline_images_enabled_info: 'Zastępuje znaczniki "[cid:...]", które przychodząca wiadomość zostawia w tekście, samym obrazem, dzięki czemu zgłoszenie wygląda jak oryginalna wiadomość. Obrazy są i tak zapisywane jako załączniki.'
+  label_helpdesk_sla_statistics: 'Statystyki SLA'
+  permission_view_helpdesk_sla_statistics: 'Podgląd statystyk SLA'
+  label_helpdesk_stats_group_by: 'Grupuj według'
+  label_helpdesk_stats_range: 'Zakres czasu'
+  label_helpdesk_stats_range_last_7_days: 'Ostatnie 7 dni'
+  label_helpdesk_stats_range_last_30_days: 'Ostatnie 30 dni'
+  label_helpdesk_stats_range_last_90_days: 'Ostatnie 90 dni'
+  label_helpdesk_stats_range_last_6_months: 'Ostatnie 6 miesięcy'
+  label_helpdesk_stats_range_last_12_months: 'Ostatnie 12 miesięcy'
+  label_helpdesk_stats_range_last_5_years: 'Ostatnie 5 lat'
+  label_helpdesk_stats_range_custom: 'Własny…'
+  label_helpdesk_stats_from: 'Od'
+  label_helpdesk_stats_to: 'Do'
+  label_helpdesk_stats_day: 'Dzień'
+  label_helpdesk_stats_week: 'Tydzień'
+  label_helpdesk_stats_month: 'Miesiąc'
+  label_helpdesk_stats_year: 'Rok'
+  label_helpdesk_stats_no_data: 'Brak zgłoszeń z SLA w wybranym okresie.'
+  label_helpdesk_stats_tickets: 'Zgłoszenia'
+  label_helpdesk_stats_open: 'Otwarte'
+  label_helpdesk_stats_closed: 'Zamknięte'
+  label_helpdesk_stats_created: 'Utworzone'
+  label_helpdesk_stats_open_breached: 'Otwarte z przekroczeniem'
+  label_helpdesk_stats_avg_first_response: 'Śr. czas pierwszej odpowiedzi'
+  label_helpdesk_stats_avg_resolution: 'Śr. czas rozwiązania'
+  label_helpdesk_stats_median: 'mediana'
+  label_helpdesk_stats_compliance: 'Zgodność z SLA'
+  label_helpdesk_stats_volume: 'Liczba zgłoszeń'
+  label_helpdesk_stats_avg_over_time: 'Średnie czasy w okresie'
+  label_helpdesk_stats_busiest_hours: 'Najbardziej obciążone godziny'
+  label_helpdesk_stats_busiest_weekdays: 'Najbardziej obciążone dni tygodnia'
+
+  # AI usage statistics
+  label_helpdesk_ai_statistics: 'Statystyki AI'
+  permission_view_helpdesk_ai_statistics: 'Podgląd statystyk użycia AI'
+  label_helpdesk_ai_stats_no_data: 'Brak zapytań AI w wybranym okresie.'
+  label_helpdesk_ai_stats_requests: 'Zapytania AI'
+  label_helpdesk_ai_stats_total_tokens: 'Łącznie tokenów'
+  label_helpdesk_ai_stats_input: 'wejście'
+  label_helpdesk_ai_stats_output: 'wyjście'
+  label_helpdesk_ai_stats_success_rate: 'Skuteczność'
+  label_helpdesk_ai_stats_success: 'Udane'
+  label_helpdesk_ai_stats_failed: 'Nieudane'
+  label_helpdesk_ai_stats_avg_latency: 'Śr. opóźnienie'
+  label_helpdesk_ai_stats_kb_requests: 'Baza wiedzy'
+  label_helpdesk_ai_stats_volume: 'Liczba zapytań'
+  label_helpdesk_ai_stats_tokens_over_time: 'Zużycie tokenów w czasie'
+  label_helpdesk_ai_stats_success_over_time: 'Sukcesy / błędy w czasie'
+  label_helpdesk_ai_stats_errors: 'Błędy'
+  label_helpdesk_ai_stats_by_type: 'Według typu zapytania'
+  label_helpdesk_ai_stats_by_model: 'Według dostawcy / modelu'
+  label_helpdesk_ai_stats_kb_status: 'Wpisy bazy wiedzy'
+  label_helpdesk_ai_stats_kb_approved: 'Zatwierdzone'
+  label_helpdesk_ai_stats_kb_pending: 'Oczekujące'
+  label_helpdesk_ai_stats_kb_skipped: 'Pominięte'
+  label_helpdesk_ai_stats_type_summary: 'Podsumowanie'
+  label_helpdesk_ai_stats_type_kb_extract: 'Ekstrakcja do bazy wiedzy'
+  label_helpdesk_ai_stats_type_kb_embed: 'Embedding bazy wiedzy'
+  label_helpdesk_ai_stats_type_kb_retrieve: 'Wyszukiwanie w bazie wiedzy'
+  label_helpdesk_ai_stats_type_kb_rerank: 'Reranking bazy wiedzy'
+  label_helpdesk_ai_stats_type_answer_draft: 'Szkic odpowiedzi'
+  mail_subject_helpdesk_sla_breach: 'Przekroczono SLA'
+  mail_body_helpdesk_sla_breach: 'Przekroczono cel SLA dla zagadnienia #%{id} "%{subject}":'
+
+  label_helpdesk_reply_header_footer: Nagłówek i stopka
+  field_helpdesk_reply_header: Nagłówek
+  field_helpdesk_reply_footer: Stopka
+  label_helpdesk_global_footer: 'Centralny podpis'
+  field_helpdesk_global_footer: 'Podpis (stopka)'
+  text_helpdesk_global_footer_info: 'Dołączany do wychodzących odpowiedzi do klientów i wiadomości początkowych. Skrzynki mogą go zastąpić lub dodać przed nim własne informacje (ustawienie „Tryb stopki” w skrzynce).'
+  field_helpdesk_footer_mode: 'Tryb stopki'
+  label_helpdesk_footer_mode_inherit: 'Użyj centralnego podpisu'
+  label_helpdesk_footer_mode_prepend: 'Dodaj stopkę przed centralnym podpisem'
+  label_helpdesk_footer_mode_override: 'Użyj tylko stopki skrzynki'
+  text_helpdesk_footer_mode_info: 'Określa, jak stopka tej skrzynki łączy się z centralnym podpisem (Administracja → Wtyczki). Dopóki centralny podpis nie jest skonfigurowany, „Użyj centralnego podpisu” korzysta ze stopki skrzynki.'
+  label_helpdesk_footer_preview: 'Podgląd wynikowej stopki'
+  text_helpdesk_footer_preview_info: 'Połączenie stopki skrzynki i centralnego podpisu zgodnie z trybem stopki; makra są podstawiane przy wysyłce.'
+
+  # --- Quotes and answer templates (note field toolbar) ---------------------
+  label_helpdesk_quote: 'Cytuj'
+  label_helpdesk_quote_original_mail: 'Oryginalna wiadomość'
+  label_helpdesk_quote_conversation: 'Cała konwersacja'
+  label_helpdesk_quote_mail_conversation: 'Konwersacja e-mailowa'
+  text_helpdesk_quote_wrote_on: '%{user} napisał(a) %{date}:'
+  text_helpdesk_quote_truncated: 'Konwersacja skrócona – nie wstawiono wszystkich wpisów.'
+  label_helpdesk_note_content_loading: 'Wczytywanie …'
+  error_helpdesk_note_content_failed: 'Wstawianie nieudane:'
+  error_helpdesk_note_content_unknown_source: 'Nieznane źródło treści notatki.'
+  error_helpdesk_note_content_empty: 'Nie ma nic do wstawienia.'
+
+  # --- AI answer draft (note field toolbar) ---------------------------------
+  label_helpdesk_ai_answer: 'Odpowiedź AI'
+  label_helpdesk_ai_answer_variant_standard: 'Szkic odpowiedzi'
+  label_helpdesk_ai_answer_variant_steps: 'Instrukcja krok po kroku'
+  label_helpdesk_ai_answer_variant_short: 'Krótko i konkretnie'
+  label_helpdesk_ai_answer_variant_ask: 'Poproś o brakujące szczegóły'
+  label_helpdesk_ai_answer_loading: 'AI przygotowuje odpowiedź …'
+  label_helpdesk_ai_answer_sources: 'Na podstawie:'
+  text_helpdesk_ai_answer_truncated: 'Szkic jest niekompletny (limit długości) – dokończ go przed wysłaniem.'
+  text_helpdesk_ai_answer_warning: 'Ten tekst wygenerowała AI i trafi on do klienta. Sprawdź go przed wysłaniem.'
+  text_helpdesk_ai_answer_confirm_unedited: 'Notatka nadal zawiera nieedytowany szkic AI. Wysłać mimo to?'
+  error_helpdesk_ai_answer_unavailable: 'Szkice odpowiedzi AI nie są włączone w tym projekcie.'
+  error_helpdesk_ai_answer_no_contact: 'Z tym zgłoszeniem nie jest powiązany żaden klient – nie można utworzyć szkicu odpowiedzi.'
+  error_helpdesk_ai_answer_kb_unavailable: 'Baza wiedzy jest wyłączona lub nieskonfigurowana – bez niej szkic nie powstanie. Użyj szablonu odpowiedzi albo opcji „Poproś o brakujące szczegóły”.'
+  error_helpdesk_ai_answer_no_grounding: 'Nie znaleziono pasującego wpisu w bazie wiedzy – szkic nie został utworzony. Użyj szablonu odpowiedzi albo opcji „Poproś o brakujące szczegóły”.'
+  error_helpdesk_ai_answer_no_grounding_score: 'Brak wystarczająco podobnego wpisu w bazie wiedzy (najlepsze dopasowanie %{best}%, wymagane %{needed}%) – szkic nie został utworzony. Użyj szablonu odpowiedzi albo opcji „Poproś o brakujące szczegóły”.'
+  error_helpdesk_ai_answer_min_score_invalid: 'Minimalne dopasowanie: wpisz liczbę od 0 do 1 (np. 0.65).'
+  field_helpdesk_ai_answer_min_score: 'Minimalne dopasowanie (szkic)'
+  text_helpdesk_ai_answer_min_score_info: 'Jak bardzo wpis bazy wiedzy musi być podobny, aby mógł posłużyć za podstawę szkicu dla klienta (od 0 do 1). Niezależne od minimalnego wyniku bazy wiedzy, który dotyczy propozycji pokazywanych agentom. Wyższa wartość oznacza mniej szkiców, ale lepiej uzasadnionych.'
+  text_helpdesk_ai_answer_min_score_project_info: 'Pozostaw puste, aby użyć wartości centralnej. Warto podnieść w projektach, w których baza wiedzy jest jeszcze mała.'
+  error_helpdesk_ai_answer_store_unreachable: 'Baza wiedzy jest obecnie niedostępna. Spróbuj ponownie później.'
+  error_helpdesk_ai_answer_timeout: 'AI nie odpowiedziała na czas. Spróbuj ponownie.'
+  error_helpdesk_ai_answer_rate_limited: 'Limit AI został wyczerpany (rate limit). Spróbuj ponownie za kilka minut.'
+  error_helpdesk_ai_answer_provider_down: 'Usługa AI jest obecnie niedostępna. Spróbuj ponownie później.'
+  error_helpdesk_ai_answer_busy: 'Zapytanie AI jest już w toku. Poczekaj chwilę.'
+  error_helpdesk_ai_answer_failed: 'Nie udało się utworzyć szkicu odpowiedzi.'
+  label_helpdesk_ai_answer_settings: 'Szkice odpowiedzi AI'
+  field_helpdesk_ai_answer_enabled_global: 'Włącz szkice odpowiedzi AI'
+  text_helpdesk_ai_answer_enabled_global_info: 'Główny przełącznik. Gdy jest wyłączony, żaden projekt nie pokazuje przycisku. Wymaga skonfigurowanych podsumowań AI, a dla każdego wariantu poza „Poproś o brakujące szczegóły” także bazy wiedzy.'
+  field_helpdesk_ai_answer_enabled: 'Oferuj szkice odpowiedzi w tym projekcie'
+  text_helpdesk_ai_answer_enabled_info: 'Dodaje przycisk „Odpowiedź AI” obok przycisków Cytuj i Szablony. Wygenerowany tekst jest skierowany do klienta i wstawiany w pole notatki – sprawdź go przed wysłaniem.'
+  field_helpdesk_ai_answer_prompt: 'Prompt odpowiedzi'
+  text_helpdesk_ai_answer_prompt_info: 'Instrukcja dla szkicu skierowanego do klienta. Notatki prywatne nigdy nie są wysyłane do modelu.'
+  field_helpdesk_ai_answer_max_tokens: 'Maks. tokenów wyjściowych (szkic)'
+  text_helpdesk_ai_answer_max_tokens_info: 'Odpowiedź potrzebuje więcej miejsca niż podsumowanie; 900 to mniej więcej jeden ekran tekstu.'
+  field_helpdesk_ai_answer_timeout: 'Limit czasu (sekundy, szkic)'
+  text_helpdesk_ai_answer_timeout_info: 'To wywołanie, w odróżnieniu od wszystkich innych wywołań AI, działa synchronicznie w żądaniu HTTP. Ustaw wartość wyraźnie niższą niż limit czasu reverse proxy przed Redmine (5–45).'
+
+  label_helpdesk_reply_templates: 'Szablony odpowiedzi'
+  label_helpdesk_reply_templates_project: 'Szablony odpowiedzi tego projektu'
+  label_helpdesk_reply_templates_global: 'Globalne szablony odpowiedzi'
+  label_helpdesk_reply_templates_empty: 'Brak dostępnych szablonów'
+  label_helpdesk_reply_templates_manage: 'Zarządzaj szablonami …'
+  label_helpdesk_reply_template_new: 'Nowy szablon odpowiedzi'
+  label_helpdesk_reply_template_edit: 'Edytuj szablon odpowiedzi'
+  label_helpdesk_reply_template_global_suffix: '(globalny)'
+  field_helpdesk_reply_template_name: 'Nazwa'
+  field_helpdesk_reply_template_content: 'Treść'
+  field_helpdesk_reply_template_position: 'Pozycja'
+  field_helpdesk_reply_template_enabled: 'Włączony'
+  text_helpdesk_reply_template_position_info: 'Określa kolejność na liście wyboru.'
+  text_helpdesk_reply_template_enabled_info: 'Na liście wyboru pojawiają się tylko włączone szablony.'
+  text_helpdesk_reply_templates_info: 'Gotowe odpowiedzi, które agenci mogą wstawić w pole notatki. Makra są podstawiane przy wstawianiu danymi bieżącego zgłoszenia, klienta i użytkownika.'
+  text_helpdesk_reply_templates_global_info: 'Szablony globalne są oferowane w każdym projekcie helpdesku obok własnych szablonów projektu.'
+  text_helpdesk_reply_templates_global_hint: 'W zgłoszeniu oferowane są dodatkowo szablony globalne z ustawień wtyczki.'
+  error_helpdesk_reply_template_not_found: 'Ten szablon odpowiedzi nie jest dostępny dla tego zgłoszenia.'
+
+  label_helpdesk_rules: Reguły automatyzacji
+  label_helpdesk_rule_new: Nowa reguła
+  field_helpdesk_condition: Warunek
+  field_helpdesk_action: Działanie
+  field_helpdesk_condition_value: Wartość
+  field_helpdesk_action_value: Wartość działania
+  label_helpdesk_field_subject: Temat
+  label_helpdesk_field_sender: Nadawca
+  label_helpdesk_operator_contains: zawiera
+  label_helpdesk_operator_equals: równa się
+  label_helpdesk_operator_regex: pasuje do wyrażenia regularnego
+  label_helpdesk_action_set_priority: Ustaw priorytet
+  label_helpdesk_action_set_tracker: Ustaw typ zagadnienia
+  label_helpdesk_action_set_category: Ustaw kategorię
+  label_helpdesk_action_set_assignee: Przypisz do
+  label_helpdesk_action_ignore: Ignoruj wiadomość
+
+  button_helpdesk_fetch: Pobierz pocztę teraz
+  label_helpdesk_maintenance: "Tryb serwisowy"
+  field_helpdesk_maintenance_mode: "Wstrzymaj pobieranie poczty"
+  text_helpdesk_maintenance_mode_info: "Gdy tryb jest włączony, żadna skrzynka nie jest pobierana: endpoint cron /helpdesk/fetch_all i przycisk projektu \"Pobierz pocztę teraz\" nic nie robią, a trwające pobieranie zatrzymuje się przed kolejną wiadomością. Nieprzetworzone wiadomości zostają w skrzynce i zostaną pobrane po wyłączeniu trybu. Używaj go przed aktualizacjami lub zmniejszaniem liczby podów."
+  label_helpdesk_maintenance_running: "Trwające pobierania"
+  text_helpdesk_maintenance_idle: "Brak – w tej chwili żadna wiadomość nie jest przetwarzana."
+  text_helpdesk_maintenance_run_detail: "Przetworzone wiadomości: %{processed}, działa od %{since}"
+  text_helpdesk_maintenance_api_info: "Przełączaj go ze skryptu kluczem API do pobierania (enabled=1 lub 0). Odpowiedź na GET wymienia pobierania wciąż trwające na dowolnym podzie; przed zmniejszeniem skali poczekaj na \"safe_to_stop\": true."
+  notice_helpdesk_maintenance_fetch_blocked: "Tryb serwisowy jest aktywny – poczta nie jest pobierana. Wyłącz go w Administracja → Wtyczki → expert Helpdesk."
+  notice_helpdesk_fetch_done: "Pobieranie poczty zakończone, przetworzone wiadomości: %{count}."
+  error_helpdesk_fetch_failed: "Pobieranie poczty nieudane: %{message}"
+
+  label_helpdesk_customer: Klient
+  label_helpdesk_customer_email: E-mail klienta
+  label_helpdesk_customers: Klienci
+  label_helpdesk_edit_customer: Edytuj klienta
+  label_helpdesk_email: Adres e-mail
+  label_helpdesk_company: Firma
+  label_helpdesk_phone: Telefon
+  label_helpdesk_ticket_count: Zgłoszenia
+  label_helpdesk_last_ticket: Ostatnie zgłoszenie
+  label_helpdesk_all_tickets: Pokaż wszystkie zgłoszenia
+  permission_manage_helpdesk_contacts: Zarządzanie listą klientów
+  label_helpdesk_mailbox: Skrzynka pocztowa
+  label_helpdesk_original_mail: Oryginalna wiadomość
+  label_helpdesk_also_received_by: Otrzymali również
+  field_helpdesk_handover_enabled: 'Włącz przekazywanie do innych projektów'
+  text_helpdesk_handover_enabled_info: 'Gdy odpowiedź jest zaadresowana do adresu helpdesku innego projektu, zgłoszenie jest tworzone bezpośrednio tam, zamiast wysyłać wiadomość. Każdy projekt musi też wyrazić na to zgodę (ustawienia projektu, karta Helpdesk).'
+  field_helpdesk_project_handover_enabled: 'Uczestnicz w przekazywaniu'
+  text_helpdesk_project_handover_enabled_info: 'Zgłoszenia mogą być przekazywane z tego projektu i do niego bez wysyłania wiadomości. Działa tylko między projektami, które oba w tym uczestniczą.'
+  label_helpdesk_handover_title: 'Przekazanie'
+  text_helpdesk_handover_intro: 'Ci odbiorcy należą do projektów uczestniczących w przekazywaniu. Nie otrzymają wiadomości; zgłoszenie zostanie utworzone bezpośrednio u nich:'
+  label_helpdesk_handover_mode_note: 'Tylko ta notatka z załącznikami'
+  label_helpdesk_handover_mode_history: 'Cała historia (opis, publiczne notatki, wszystkie załączniki)'
+  label_helpdesk_handover_history: 'Historia %{issue}'
+  text_helpdesk_handover_header: 'Przekazane z %{issue} (%{project}) przez: %{user}.'
+  text_helpdesk_handover_note_line: '→ Przekazano do %{target}: %{issue}'
+  text_helpdesk_handover_ai_drafted: '(Ze szkicu AI – zachowane jako osobna notatka w tym zgłoszeniu, aby AI nie użyła go ponownie jako źródła.)'
+  text_helpdesk_handover_kept_after_failure: 'Przekazanie do %{targets} zostaje: ktoś już pracował nad tym zgłoszeniem. Przy ponownej wysyłce pomiń ten adres.'
+  error_helpdesk_handover_bcc_only: 'Po przekazaniu zostaliby tylko odbiorcy UDW. Przenieś co najmniej jednego z nich do pola Do lub DW.'
+  warning_helpdesk_reply_not_recorded: 'Wiadomość została wysłana, ale nie udało się jej zapisać w zgłoszeniu. Nie wysyłaj jej ponownie.'
+  error_helpdesk_handover_mode_missing: 'Wybierz, co przekazać: tylko tę notatkę czy całą historię.'
+  error_helpdesk_init_no_to: 'Brak klienta w polu Do: nic nie zostało wysłane ani przekazane. Wpisz klienta w pole Do albo przenieś tam pierwszego odbiorcę z DW.'
+  error_helpdesk_init_no_recipient: 'Brak odbiorcy w polu Do: nie wysłano żadnej wiadomości.'
+  error_helpdesk_init_mail_failed: 'Wiadomość helpdesku nie została wysłana: %{message}'
+  error_helpdesk_init_handover_failed: 'Przekazanie nie powiodło się (%{message}). Nic nie zostało wysłane ani przekazane.'
+  error_helpdesk_init_handover_failed_kept: 'Przekazanie nie powiodło się (%{message}). Nie wysłano żadnej wiadomości.'
+  text_helpdesk_init_handover_kept: 'Przekazanie mimo to nastąpiło: %{targets}.'
+  notice_helpdesk_init_handed_over: 'Przekazano do: %{targets}.'
+  notice_helpdesk_init_handover_only: 'Przekazano do: %{targets}. Nie wysłano wiadomości i nie przypisano klienta.'
+  text_helpdesk_init_handover_content: 'Przekazywane jest to, co zawierałaby wiadomość: temat, tekst i wszystkie załączniki zgłoszenia.'
+  text_helpdesk_init_customer: 'Klient tego zgłoszenia: %{address}'
+  text_helpdesk_init_no_to: 'Brak klienta w polu Do.'
+  label_helpdesk_init_move_cc: 'Przenieś pierwszego odbiorcę z DW do pola Do (%{address})'
+  text_helpdesk_init_move_cc_on: '%{address} otrzyma wiadomość w polu Do i zostanie klientem tego zgłoszenia.'
+  text_helpdesk_init_move_cc_off: 'W obecnym stanie nic nie zostanie wysłane ani przekazane. Wpisz klienta w pole Do, przenieś pierwszego odbiorcę z DW albo odznacz „%{send}”.'
+  text_helpdesk_init_bcc_only: 'Brak klienta w polu Do, są tylko odbiorcy UDW: w obecnym stanie nic nie zostanie wysłane ani przekazane. Wpisz klienta w pole Do.'
+  text_helpdesk_init_handover_only: 'Brak klienta w polu Do: wiadomość nie zostanie wysłana. Zgłoszenie zostanie tylko przekazane i nie będzie miało klienta.'
+  text_helpdesk_init_no_recipient: 'Brak odbiorcy w polu Do: żadna wiadomość nie zostałaby wysłana. Wpisz klienta w pole Do albo odznacz „%{send}”.'
+  label_helpdesk_previous_tickets: Poprzednie zgłoszenia
+  label_helpdesk_reply_to_customer: Odpowiedz klientowi
+  label_helpdesk_send_as_mail: Wyślij jako e-mail do klienta
+  button_helpdesk_reply: Odpowiedz
+  label_helpdesk_reply_to: "Do"
+
+  label_helpdesk_reply_settings: Ustawienia odpowiedzi
+  label_helpdesk_send_reply_by_default: Domyślnie wysyłaj odpowiedzi jako e-mail
+  label_helpdesk_reply_subject_template: Szablon tematu
+  label_helpdesk_reply_status: "Status przy odpowiedzi"
+  text_helpdesk_reply_status_info: "Ustawiany wstępnie w polu statusu zgłoszenia, gdy tylko zaznaczysz \"Wyślij jako e-mail do klienta\". To sugestia, nie reguła: status wybrany samodzielnie zostaje zachowany, a odznaczenie pola go nie zmienia. Odznaczenie przywraca pierwotny status tylko wtedy, gdy nie wybrano statusu samodzielnie. Pozostaw puste, aby niczego nie ustawiać wstępnie."
+  label_helpdesk_default_assignee: "Przypisuj nowe zgłoszenia do"
+  text_helpdesk_default_assignee_info: "Zgłoszenia utworzone z przychodzącej poczty są przypisywane do tego użytkownika lub grupy. Pasująca reguła skrzynki ma pierwszeństwo. Grupy są dostępne tylko wtedy, gdy w ustawieniach Redmine włączono \"Zezwól przypisywać zagadnienia do grup\"."
+  label_helpdesk_reply_assign_to_sender: "Przypisz zgłoszenie do mnie przy odpowiedzi, jeśli nie jest jeszcze przypisane"
+  text_helpdesk_subject_template_hint: "Dostępne makra: {{issue.id}}, {{issue.subject}}, {{contact.name}}, {{contact.email}}, {{project.name}}"
+  label_helpdesk_mail_footer_preview: Podgląd podpisu
+  label_helpdesk_reply_addresses_hint: "Kilka adresów rozdziel przecinkiem"
+  label_helpdesk_reply_attachments: "Załączniki"
+  button_helpdesk_add_original_recipients: "pierwotni odbiorcy"
+  title_helpdesk_original_recipients: "Odbiorcy oryginalnej wiadomości klienta"
+  field_helpdesk_reply_transport: "Wyślij przez"
+  label_helpdesk_transport_graph: "Microsoft Graph API (Exchange)"
+  label_helpdesk_transport_smtp: "SMTP (domyślne Redmine)"
+  label_helpdesk_transport_mailbox_smtp: "Samą skrzynkę (jej własny serwer SMTP)"
+  label_helpdesk_transport_mailbox_graph: "Samą skrzynkę (Graph API)"
+  text_helpdesk_sent_folder_info: "Folder, w którym zapisywana jest kopia wysłanej wiadomości, aby w skrzynce widać było obie strony konwersacji. Pozostaw puste, aby serwer sam wskazał swój folder Wysłane."
+  error_helpdesk_transport_not_available: "nie jest dostępne dla tej skrzynki – Graph może wysyłać tylko dla skrzynki w Microsoft 365 i tylko przy skonfigurowanej centralnej rejestracji aplikacji"
+  warning_helpdesk_sent_append_failed: "Wiadomość została wysłana, ale nie udało się zapisać kopii w folderze Wysłane: %{message}"
+  text_helpdesk_reply_transport_info: "Backend skrzynki używa tego, co skonfigurowano w samej skrzynce. Graph API jest dostępne tylko dla skrzynki IMAP w Microsoft 365 (aktywny szablon Microsoft) i wymaga skonfigurowanej centralnej rejestracji aplikacji w Azure. SMTP używa ustawień SMTP z konfiguracji Redmine i nie wymaga żadnych danych logowania w skrzynce – obrazy osadzone są wtedy wstawiane jako data URI zamiast załączników CID. Odpowiedzi, wiadomości początkowe i autoresponder stosują się do tego ustawienia."
+  button_helpdesk_send_reply: Wyślij odpowiedź
+  label_helpdesk_reply_placeholder: Wpisz tutaj treść odpowiedzi …
+  notice_helpdesk_reply_sent: "Odpowiedź wysłano do %{email}."
+  error_helpdesk_reply_failed: "Nie udało się wysłać odpowiedzi: %{message}"
+  error_helpdesk_no_recipient: Nie znaleziono skrzynki ani kontaktu klienta dla tego zgłoszenia.
+  warning_helpdesk_folder_create_failed: "Nie udało się utworzyć folderu: %{message}"
+  error_helpdesk_empty_reply: Treść odpowiedzi nie może być pusta.
+
+  label_helpdesk_display_settings: Ustawienia wyświetlania
+  label_helpdesk_contacts_per_page: Wpisów na stronę
+  text_helpdesk_contacts_per_page_info: "Liczba kontaktów na stronę na liście klientów (domyślnie: 25)."
+  label_helpdesk_contact_ticket_limit: Maks. zgłoszeń w profilu klienta
+  text_helpdesk_contact_ticket_limit_info: "Liczba ostatnich zgłoszeń wyświetlanych w szczegółach klienta (domyślnie: 10)."
+  label_helpdesk_showing_latest_n: Wyświetlono %{n} najnowszych z %{total} zgłoszeń.
+
+  # Initial mail / assign contact
+  label_helpdesk_send_initial_mail: Wyślij jako e-mail do klienta
+  label_helpdesk_contact_name_optional: Nazwa (opcjonalnie)
+  label_helpdesk_initial_mail_body: Wiadomość
+  label_helpdesk_initial_mail_body_hint: Pozostaw puste, aby użyć opisu zgłoszenia
+  text_helpdesk_init_uses_description: Treść wiadomości jest pobierana z opisu zgłoszenia.
+  button_helpdesk_assign_contact: Przypisz kontakt
+  button_helpdesk_new_ticket: Nowe zgłoszenie helpdesku
+  label_helpdesk_assign_kunde: Przypisz klienta
+  notice_helpdesk_init_mail_sent: Wiadomość początkowa została wysłana.
+  notice_helpdesk_contact_assigned: Kontakt klienta został przypisany do zgłoszenia.
+  error_helpdesk_invalid_email: Nieprawidłowy adres e-mail.
+  error_helpdesk_no_mailbox: Brak aktywnej skrzynki pocztowej.
+
+  # AI summaries
+  label_helpdesk_ai_settings: 'Podsumowania AI'
+  field_helpdesk_ai_enabled: 'Włącz podsumowania AI'
+  text_helpdesk_ai_enabled_info: 'Główny przełącznik. Podsumowania trzeba dodatkowo włączyć w każdym projekcie.'
+  field_helpdesk_ai_provider: 'Dostawca'
+  label_helpdesk_ai_provider_openai: 'OpenAI'
+  label_helpdesk_ai_provider_anthropic: 'Anthropic'
+  label_helpdesk_ai_provider_custom: 'Własny (zgodny z OpenAI)'
+  field_helpdesk_ai_api_key: 'Klucz API'
+  field_helpdesk_ai_endpoint: 'Endpoint (bazowy URL)'
+  text_helpdesk_ai_endpoint_info: 'Pozostaw puste, aby użyć domyślnego adresu dostawcy. Wymagane dla opcji „Własny” (własny URL zgodny z OpenAI, np. Ollama/vLLM/LocalAI/LM Studio).'
+  field_helpdesk_ai_model: 'Model'
+  text_helpdesk_ai_model_info: 'Identyfikator modelu. Do podsumowań wystarczy szybki, tani model – np. OpenAI gpt-4o-mini lub gpt-5-nano, Anthropic claude-haiku-4-5 albo własny model, np. llama3.1. Obsługiwane są modele OpenAI GPT-5 / serii o. Załączniki graficzne (vision) wymagają modelu obsługującego obrazy (np. gpt-4o-mini, gpt-5-nano, claude-haiku-4-5). Modele rozumujące (GPT-5/seria o) powinny mieć odpowiednio wysoki limit „maks. tokenów wyjściowych”.'
+  field_helpdesk_ai_prompt: 'Prompt'
+  text_helpdesk_ai_prompt_info: 'Globalna domyślna instrukcja. Projekty mogą ją rozszerzyć lub zastąpić.'
+  field_helpdesk_ai_max_input_chars: 'Maks. znaków wejściowych'
+  field_helpdesk_ai_min_input_chars: 'Min. znaków wejściowych'
+  text_helpdesk_ai_max_input_chars_info: 'Treść wiadomości (i tekst załączników) jest przed wysłaniem przycinana do tej długości.'
+  text_helpdesk_ai_min_input_chars_info: 'Dla krótszych wiadomości AI nie jest wywoływana; zamiast podsumowania dodawany jest oryginalny tekst jako notatka. 0 = zawsze podsumowuj.'
+  field_helpdesk_ai_max_output_tokens: 'Maks. tokenów wyjściowych'
+  field_helpdesk_ai_summary_disable_thinking: 'Wyłącz tryb myślenia dla podsumowań'
+  text_helpdesk_ai_summary_disable_thinking_info: 'Prosi modele rozumujące o odpowiedź bez fazy myślenia (chat_template_kwargs enable_thinking=false; vLLM/SGLang, np. Qwen3). Dotyczy tylko dostawcy „Własny” (zgodny z OpenAI). Zapobiega pustym podsumowaniom, gdy model zużywa cały limit wyjścia na rozumowanie, i oszczędza czas oraz tokeny.'
+  text_helpdesk_ai_thinking_kb_warning: 'Propozycje z bazy wiedzy trafiają do podsumowania. Bez myślenia model słabo ocenia, czy dawny przypadek naprawdę pasuje: w teście na 20 zgłoszeniach 9 razy dodał niepasującą lub pustą propozycję rozwiązania (z myśleniem ani razu). Pozostaw myślenie włączone, dopóki propozycje z bazy wiedzy są pokazywane w podsumowaniu.'
+  text_helpdesk_ai_summary_fallback: 'Utworzone bez trybu myślenia, ponieważ pierwsza odpowiedź była pusta. Propozycje z bazy wiedzy nie zostały sprawdzone dla tego podsumowania.'
+  label_helpdesk_ai_thinking_central: 'Ustawienie centralne (%{value})'
+  label_helpdesk_ai_thinking_off: 'Myślenie wyłączone'
+  label_helpdesk_ai_thinking_on: 'Myślenie dozwolone'
+  field_helpdesk_ai_timeout: 'Limit czasu (sekundy)'
+  text_helpdesk_ai_privacy_info: 'Ochrona danych: treść przychodzących wiadomości i wybrane załączniki są wysyłane do skonfigurowanego dostawcy. Aby wszystko działało w pełni lokalnie, użyj dostawcy „Własny” z własnym endpointem.'
+  label_helpdesk_ai_summary: 'Podsumowanie AI'
+  label_helpdesk_ai_summary_skipped: 'Pominięto podsumowanie AI'
+  text_helpdesk_ai_skipped_short: 'Wiadomość jest krótsza niż skonfigurowane minimum %{min} znaków, więc nie wygenerowano podsumowania AI – powyższy oryginalny tekst mówi wszystko.'
+  label_helpdesk_ai_assistant: 'Asystent AI'
+  field_helpdesk_ai_summary_enabled: 'Generuj podsumowania AI w tym projekcie'
+  text_helpdesk_ai_summary_enabled_info: 'Dodaje prywatną notatkę z podsumowaniem do zgłoszeń utworzonych z przychodzącej poczty.'
+  field_helpdesk_ai_scope: 'Zakres'
+  label_helpdesk_ai_scope_initial: 'Tylko pierwsza wiadomość'
+  label_helpdesk_ai_scope_initial_and_replies: 'Pierwsza wiadomość i odpowiedzi'
+  field_helpdesk_ai_prompt_mode: 'Tryb promptu'
+  label_helpdesk_ai_prompt_mode_inherit: 'Użyj centralnego promptu'
+  label_helpdesk_ai_prompt_mode_extend: 'Rozszerz centralny prompt'
+  label_helpdesk_ai_prompt_mode_override: 'Zastąp promptem projektu'
+  text_helpdesk_ai_prompt_mode_info: 'Jak poniższy prompt projektu łączy się z centralnym promptem domyślnym.'
+  field_helpdesk_ai_attachments: 'Wysyłaj załączniki do AI'
+  label_helpdesk_ai_attach_metadata: 'Nazwy plików / metadane'
+  label_helpdesk_ai_attach_text: 'Wyodrębniony tekst (PDF, pliki tekstowe)'
+  label_helpdesk_ai_attach_images: 'Obrazy (wymagany model z obsługą obrazów)'
+  text_helpdesk_ai_attachments_info: 'Wybierz, które informacje o załącznikach trafiają do danych wejściowych podsumowania. Obrazy wymagają modelu obsługującego obrazy.'
+  field_helpdesk_ai_min_image_kb: 'Minimalny rozmiar obrazu'
+  text_helpdesk_ai_min_image_kb_info: 'W KB. Mniejsze obrazy nie są wysyłane do modelu – logo w podpisach, ikony serwisów społecznościowych i piksele śledzące wiszą przy prawie każdej wiadomości, zużywają tokeny na darmo i wypychają właściwy zrzut ekranu z budżetu obrazów. Obrazy mniejsze niż 64x64 piksele są również pomijane. Dotyczy tylko obrazów; tekst i metadane załączników bez zmian. 0 wyłącza próg.'
+  field_helpdesk_ai_include_journal: 'Uwzględnij pełną historię zgłoszenia'
+  text_helpdesk_ai_include_journal_info: 'Wysyłaj całą konwersację (opis + wszystkie notatki) zamiast tylko wiadomości, która wywołała podsumowanie. Własne notatki wtyczki z podsumowaniami AI są pomijane.'
+  field_helpdesk_ai_include_private_notes: 'Uwzględnij także notatki prywatne'
+  text_helpdesk_ai_include_private_notes_info: 'Działa tylko przy uwzględnianiu pełnej historii. Uwaga: prywatne (wewnętrzne) notatki są wtedy również wysyłane do dostawcy AI.'
+  label_helpdesk_ai_tokens: 'tokenów'
+  label_helpdesk_ai_input_tokens: 'Wejście'
+  label_helpdesk_ai_output_tokens: 'Wyjście'
+  button_helpdesk_ai_regenerate: 'Wygeneruj ponownie podsumowanie AI'
+  text_helpdesk_ai_regenerate_info: 'Ponownie podsumuj pierwszą wiadomość tego zgłoszenia przy użyciu AI (tworzy nową notatkę prywatną).'
+  notice_helpdesk_ai_regenerate_queued: 'Podsumowanie AI jest generowane i wkrótce się pojawi.'
+  text_helpdesk_ai_not_configured: 'Podsumowania AI nie są włączone/skonfigurowane (zob. Administracja → Wtyczki).'
+
+  # Knowledge base (RAG)
+  label_helpdesk_kb_settings: 'Baza wiedzy (RAG)'
+  field_helpdesk_kb_enabled: 'Włącz bazę wiedzy'
+  text_helpdesk_kb_enabled_info: 'Główny przełącznik. W każdym projekcie wybierasz, czy dostarcza rozwiązane zgłoszenia i gdzie pojawiają się proponowane rozwiązania.'
+  field_helpdesk_kb_backend: 'Baza wektorowa'
+  text_helpdesk_kb_backend_info: 'Qdrant (REST, bez dodatkowego gemu) lub Postgres + pgvector (wymaga gemu pg we wdrożeniu). Jedna przestrzeń nazw na projekt – ścisła izolacja.'
+  field_helpdesk_kb_qdrant_url: 'URL Qdrant'
+  text_helpdesk_kb_qdrant_url_info: 'np. http://qdrant:6333 (używany, gdy bazą wektorową jest Qdrant).'
+  field_helpdesk_kb_qdrant_api_key: 'Klucz API Qdrant'
+  field_helpdesk_kb_pg_url: 'URL połączenia pgvector'
+  text_helpdesk_kb_pg_url_info: 'np. postgres://user:pass@host:5432/db (używany, gdy bazą wektorową jest pgvector; wymaga gemu pg).'
+  field_helpdesk_kb_embed_provider: 'Dostawca embeddingów'
+  field_helpdesk_kb_embed_model: 'Model embeddingów'
+  field_helpdesk_kb_embed_endpoint: 'Endpoint embeddingów'
+  text_helpdesk_kb_embed_endpoint_info: 'Puste = domyślny adres dostawcy. Wymagane dla własnego endpointu zgodnego z OpenAI (Ollama/vLLM/LocalAI).'
+  field_helpdesk_kb_embed_api_key: 'Klucz API embeddingów'
+  text_helpdesk_kb_embed_api_key_info: 'Puste = używany jest klucz API podsumowań, jeśli dostawca jest ten sam. (Anthropic nie ma API embeddingów – użyj OpenAI lub własnego endpointu.)'
+  field_helpdesk_kb_extract_prompt: 'Prompt ekstrakcji'
+  text_helpdesk_kb_extract_prompt_info: 'Pozostaw puste, aby użyć wbudowanego promptu wybranego poziomu szczegółowości (pokazany na szaro). Własny tekst zastępuje go dla każdego poziomu i musi sprawić, że model zwróci JSON.'
+  field_helpdesk_kb_extract_detail: 'Poziom szczegółowości'
+  label_helpdesk_kb_extract_detail_general: 'Ogólny'
+  label_helpdesk_kb_extract_detail_specific: 'Szczegółowy'
+  label_helpdesk_kb_extract_detail_most_specific: 'Najbardziej szczegółowy'
+  label_helpdesk_kb_extract_detail_central: 'Ustawienie centralne (%{level})'
+  text_helpdesk_kb_extract_detail_info: 'Ile konkretnych szczegółów zachowują wpisy bazy wiedzy. Ogólny: uogólniony problem i rozwiązanie. Szczegółowy: zachowuje nazwy aplikacji, wersje, kody i komunikaty błędów. Najbardziej szczegółowy: zachowuje też ścieżki, nazwy serwerów i udziałów, wartości konfiguracyjne i dokładną kolejność kroków. Na każdym poziomie model ma polecenie pomijać hasła i dane osobowe. Dotyczy nowo wyodrębnionych wpisów; istniejące można wyodrębnić ponownie na karcie Baza wiedzy.'
+  text_helpdesk_kb_extract_prompt_project_info: 'Prompt ekstrakcji projektu, łączony z centralnym promptem obowiązującego poziomu szczegółowości zgodnie z trybem promptu. W trybie „zastąp” musi sprawić, że model zwróci JSON.'
+  field_helpdesk_kb_top_k: 'Top-K'
+  field_helpdesk_kb_min_score: 'Min. wynik'
+  field_helpdesk_kb_min_results: 'Min. wyników'
+  text_helpdesk_kb_retrieval_info: 'Wyszukiwanie: pobierz do Top-K dopasowań, zachowaj te z wynikiem nie niższym niż Min. wynik; proponuj tylko, gdy zostanie co najmniej Min. wyników.'
+  field_helpdesk_kb_rerank_enabled: 'Użyj rerankera'
+  text_helpdesk_kb_rerank_enabled_info: 'Drugi etap wyszukiwania: cross-encoder ponownie ocenia krótką listę z bazy wektorowej. Wyraźnie dokładniejsze niż samo podobieństwo, kosztem jednego dodatkowego zapytania na wyszukiwanie. Domyślnie wyłączone.'
+  field_helpdesk_kb_rerank_model: 'Model rerankera'
+  field_helpdesk_kb_rerank_endpoint: 'Endpoint rerankera'
+  text_helpdesk_kb_rerank_endpoint_info: 'Bazowy URL bez /rerank. Pozostaw puste, aby użyć endpointu embeddingów – u większości dostawców oba modele są pod tym samym bazowym URL.'
+  field_helpdesk_kb_rerank_api_key: 'Klucz API rerankera'
+  text_helpdesk_kb_rerank_api_key_info: 'Pozostaw puste, aby użyć klucza API embeddingów.'
+  field_helpdesk_kb_rerank_candidates: 'Kandydaci'
+  field_helpdesk_kb_rerank_min_score: 'Min. wynik (rerank)'
+  field_helpdesk_kb_rerank_timeout: 'Limit czasu (s)'
+  text_helpdesk_kb_rerank_scoring_info: 'Kandydaci są pobierani z bazy wektorowej, ponownie oceniani, a zachowywane jest najlepsze Top-K powyżej minimalnego wyniku. Gdy reranking jest włączony, to minimum zastępuje powyższe minimum podobieństwa – to dwie różne skale i trzeba je stroić osobno. Jeśli reranker zawiedzie, wyszukiwanie po cichu wraca do rankingu podobieństwa i jego minimalnego wyniku.'
+  text_helpdesk_kb_privacy_info: 'Ochrona danych: tekst problemu/rozwiązania jest wysyłany do dostawcy embeddingów i zapisywany w bazie wektorowej. Przy włączonym rerankerze każde wyszukiwanie wysyła dodatkowo do dostawcy rerankera w jednym zapytaniu tekst bieżącego zgłoszenia razem z tekstami problemów wpisów kandydujących – czyli treści innych zgłoszeń z tego samego projektu; nic nie jest tam zapisywane. Aby wszystko działało w pełni lokalnie, użyj własnych endpointów embeddingów i rerankera. Wiedza jest ściśle oddzielona dla każdego projektu.'
+  field_helpdesk_kb_ingest_mode: 'Zasilaj bazę wiedzy'
+  text_helpdesk_kb_ingest_mode_info: 'Czy rozwiązane zgłoszenia tego projektu stają się wpisami bazy wiedzy.'
+  label_helpdesk_kb_ingest_off: 'Wyłączone'
+  label_helpdesk_kb_ingest_auto: 'Automatycznie przy zamknięciu'
+  label_helpdesk_kb_ingest_manual: 'Ręcznie (zatwierdzanie dla każdego zgłoszenia)'
+  field_helpdesk_kb_proposal_display: 'Pokazuj proponowane rozwiązania'
+  text_helpdesk_kb_proposal_display_info: 'Czy i gdzie pojawiają się proponowane rozwiązania z podobnych rozwiązanych zgłoszeń.'
+  label_helpdesk_kb_display_off: 'Wyłączone'
+  label_helpdesk_kb_display_summary: 'W notatce z podsumowaniem AI'
+  label_helpdesk_kb_display_sidebar: 'Panel boczny'
+  label_helpdesk_kb_display_both: 'Notatka z podsumowaniem i panel boczny'
+  label_helpdesk_kb_proposals: 'Podobne rozwiązane zgłoszenia'
+  label_helpdesk_kb_used_in_summary: 'w podsumowaniu AI'
+  text_helpdesk_kb_not_fitting: 'Według podsumowania AI nie pasuje'
+  text_helpdesk_kb_none_fitting: 'Według podsumowania AI żaden z tych przypadków nie pasuje.'
+  text_helpdesk_kb_not_reranked: 'Reranker niedostępny – kolejność tylko według podobieństwa tekstu.'
+  button_helpdesk_kb_approve: 'Dodaj do bazy wiedzy'
+  button_helpdesk_kb_ingest: 'Dodaj do bazy wiedzy'
+  button_helpdesk_kb_retry: 'Ponów (dodaj do bazy wiedzy)'
+  text_helpdesk_kb_in_base: 'W bazie wiedzy'
+  text_helpdesk_kb_skipped: 'Nie dodano: nie wykryto jednoznacznego rozwiązania. Dodaj notatkę z rozwiązaniem i ponów.'
+  notice_helpdesk_kb_ingest_queued: 'Zgłoszenie jest dodawane do bazy wiedzy.'
+  notice_helpdesk_kb_approved: 'Dodano do bazy wiedzy.'
+  text_helpdesk_kb_not_configured: 'Baza wiedzy nie jest włączona/skonfigurowana (zob. Administracja → Wtyczki).'
+  text_helpdesk_kb_nothing_to_approve: 'Dla tego zgłoszenia nie ma oczekującego wpisu bazy wiedzy.'
+  label_helpdesk_kb: 'Baza wiedzy'
+  label_helpdesk_kb_entry: 'Wpis'
+  label_helpdesk_kb_status_pending: 'Oczekujący'
+  label_helpdesk_kb_status_approved: 'Zatwierdzony'
+  label_helpdesk_kb_status_skipped: 'Bez rozwiązania'
+  label_helpdesk_kb_status_rejected: 'Odrzucony'
+  label_helpdesk_kb_filter_default: 'Wszystkie poza „bez rozwiązania”'
+  label_helpdesk_kb_search: 'Szukaj w problemach/rozwiązaniach'
+  label_helpdesk_kb_curated_by: 'sprawdził(a): %{user}'
+  label_helpdesk_kb_indexed: 'W bazie wektorowej'
+  label_helpdesk_kb_open_entry: 'Otwórz wpis bazy wiedzy'
+  field_helpdesk_kb_problem: 'Problem'
+  field_helpdesk_kb_solution: 'Rozwiązanie'
+  button_helpdesk_kb_new_entry: 'Nowy wpis'
+  button_helpdesk_kb_reindex: 'Przebuduj indeks'
+  button_helpdesk_kb_approve_short: 'Zatwierdź'
+  button_helpdesk_kb_reject: 'Odrzuć'
+  text_helpdesk_kb_tab_info: 'Pary problem/rozwiązanie wyodrębnione z rozwiązanych zgłoszeń. Do propozycji i szkiców odpowiedzi używane są tylko zatwierdzone wpisy. Zapisanie wpisu przelicza jego wektor – nigdy nie edytuj wpisów bezpośrednio w bazie wektorowej.'
+  text_helpdesk_kb_problem_info: 'Do wyszukiwania podobieństwa używany jest tylko tekst problemu; opisz go tak, jak klient opisałby usterkę.'
+  text_helpdesk_kb_status_info: 'Zatwierdzone wpisy są od razu wyszukiwalne; oczekujące są przechowywane, ale nieużywane.'
+  text_helpdesk_kb_issue_id_info: 'Zgłoszenie tego projektu, na którym opiera się wpis (jeden wpis na zgłoszenie).'
+  text_helpdesk_kb_reindex_info: 'Czyści bazę wektorową tego projektu i ponownie tworzy embeddingi wszystkich zatwierdzonych wpisów (np. po zmianie modelu embeddingów).'
+  text_helpdesk_kb_reindex_confirm: 'Przebudować indeks wektorowy tego projektu? Do zakończenia przebudowy propozycje mogą być niepełne.'
+  text_helpdesk_kb_reject_confirm: 'Odrzucić ten wpis? Zostanie usunięty z wyszukiwania i nie zostanie automatycznie odtworzony po ponownym zamknięciu zgłoszenia.'
+  text_helpdesk_kb_delete_confirm: 'Trwale usunąć ten wpis? Zgłoszenie może zostać ponownie przetworzone przy następnym zamknięciu.'
+  text_helpdesk_kb_saved_not_indexed: 'Zapisano, ale nie udało się zaktualizować wektora (baza lub embeddingi niedostępne/nieskonfigurowane). Gdy będą dostępne, użyj „Przebuduj indeks”.'
+  text_helpdesk_kb_problem_blank: 'Zapisano, ale nie można wyszukiwać: tekst problemu jest pusty.'
+  text_helpdesk_kb_unindex_failed: 'Nie udało się usunąć wektora z bazy (niedostępna). Wpis został zachowany; spróbuj ponownie lub użyj „Przebuduj indeks”, gdy baza będzie dostępna.'
+  text_helpdesk_message_id_required: 'Przekaż co najmniej jeden Message-ID w message_id.'
+  text_helpdesk_message_id_too_many: 'Maksymalnie %{count} Message-ID na żądanie.'
+  notice_helpdesk_kb_saved_indexed: 'Zapisano i ponownie utworzono embedding.'
+  notice_helpdesk_kb_reindex_queued: 'Rozpoczęto przebudowę indeksu. Działa w tle.'
+  button_helpdesk_kb_reextract: 'Wyodrębnij wpisy ponownie'
+  text_helpdesk_kb_reextract_info: 'Ponownie uruchamia ekstrakcję wpisów przez AI na bieżącym poziomie szczegółowości. Wpisy edytowane, zatwierdzone lub odrzucone przez człowieka pozostają nietknięte.'
+  text_helpdesk_kb_reextract_confirm: 'Wpisy wyodrębnione na innym poziomie szczegółowości: %{count}. Wyodrębnić je ponownie na poziomie „%{level}”? Kosztuje to jedno wywołanie AI na wpis.'
+  text_helpdesk_kb_reextract_confirm_all: 'Wyodrębnić ponownie wszystkie wpisy (nieedytowane przez człowieka) na poziomie „%{level}”, np. po zmianie promptu? Liczba wpisów: %{count}. Kosztuje to jedno wywołanie AI na wpis.'
+  notice_helpdesk_kb_reextract_queued: 'Rozpoczęto ponowną ekstrakcję wpisów (liczba: %{count}). Działa w tle; wpisy zachowują swój status.'
+  notice_helpdesk_kb_reextract_nothing: 'Brak wpisów do ponownej ekstrakcji.'
+
+  # --- Completeness check of incoming first mails ("follow-up") ---
+  label_helpdesk_info_request: 'Sprawdzanie kompletności przychodzącej poczty'
+  label_helpdesk_info_request_mode_off: 'Wyłączone'
+  label_helpdesk_info_request_mode_heuristic: 'Na podstawie reguł'
+  label_helpdesk_info_request_mode_ai: 'Z użyciem AI'
+  field_helpdesk_info_request_enabled: 'Włącz sprawdzanie kompletności'
+  field_helpdesk_info_request_mode: 'Tryb'
+  field_helpdesk_info_request_min_chars: 'Minimalna długość (znaki)'
+  field_helpdesk_info_request_min_words: 'Minimalna długość (słowa)'
+  field_helpdesk_info_request_require_attachment: 'Wymagaj załącznika'
+  field_helpdesk_info_request_keywords: 'Oczekiwane terminy'
+  field_helpdesk_info_request_threshold: 'Próg'
+  field_helpdesk_info_request_ai_prompt: 'Prompt sprawdzania'
+  field_helpdesk_info_request_ai_prompt_mode: 'Tryb promptu'
+  field_helpdesk_info_request_subject: 'Temat wiadomości z prośbą o uzupełnienie'
+  field_helpdesk_info_request_body: 'Treść wiadomości z prośbą o uzupełnienie'
+  field_helpdesk_info_request_status: 'Status po prośbie o uzupełnienie'
+  field_helpdesk_info_request_note_visibility: 'Notatka w historii o prośbie o uzupełnienie'
+  label_helpdesk_info_request_note_public: 'Publiczna (widzi ją też klient)'
+  label_helpdesk_info_request_note_private: 'Wewnętrzna (tylko agenci)'
+  text_helpdesk_info_request_note_visibility_info: 'Notatka odnotowuje, że wysłano prośbę o uzupełnienie i o co poproszono. Publiczna daje agentowi i klientowi ten sam obraz sytuacji; wewnętrzna wymaga uprawnienia „Podgląd prywatnych notatek”.'
+  text_helpdesk_info_request_enabled_info: 'Główny przełącznik. Gdy jest wyłączony, żaden projekt nie wykonuje sprawdzania, niezależnie od konfiguracji.'
+  text_helpdesk_info_request_mode_info: 'Sprawdza tylko PIERWSZĄ wiadomość nowego zgłoszenia. Tryb oparty na regułach działa bez AI; tryb z użyciem AI wymaga powyższych ustawień AI.'
+  text_helpdesk_info_request_globally_off: 'Sprawdzanie kompletności jest wyłączone centralnie (Administracja → Wtyczki), więc te ustawienia jeszcze nie działają.'
+  text_helpdesk_info_request_ai_unavailable: 'AI jest wyłączona centralnie, więc tryb „Z użyciem AI” nie może działać. Użyj trybu opartego na regułach lub najpierw włącz AI.'
+  text_helpdesk_info_request_min_chars_info: 'Krótsze wiadomości są uznawane za niekompletne. Przed pomiarem usuwane są cytowana historia i podpisy. 0 wyłącza tę regułę.'
+  text_helpdesk_info_request_min_words_info: 'Jak wyżej, liczone w słowach. 0 wyłącza tę regułę.'
+  text_helpdesk_info_request_require_attachment_info: 'Uznawaj wiadomość bez żadnego załącznika (zrzut ekranu, log, zdjęcie) za niekompletną.'
+  field_helpdesk_info_request_min_attachment_kb: 'Minimalny rozmiar obrazu'
+  text_helpdesk_info_request_min_attachment_kb_info: 'W KB. Mniejsze obrazy nie są liczone jako zrzut ekranu ani zdjęcie – logo w podpisach i piksele śledzące wiszą przy prawie każdej wiadomości. Dotyczy tylko obrazów; mały log lub PDF nadal się liczy. 0 wyłącza próg.'
+  field_helpdesk_info_request_sender_blacklist: 'Nigdy nie pytaj tych nadawców'
+  field_helpdesk_contact_info_request_opt_out: 'Nigdy nie proś o dodatkowe informacje'
+  label_helpdesk_contact_info_request_opt_out_short: 'bez próśb o uzupełnienie'
+  button_helpdesk_contact_info_request_stop: 'nigdy nie pytaj'
+  button_helpdesk_contact_info_request_resume: 'pytaj ponownie'
+  text_helpdesk_contact_info_request_resume_info: 'Pozwól, by sprawdzanie kompletności znów prosiło tego klienta o brakujące informacje.'
+  text_helpdesk_contact_info_request_opt_out_info: 'Nikt pod tym adresem nie odpowie na prośbę o uzupełnienie: raporty kopii zapasowych, alerty monitoringu, wiadomości z crona. Ich zgłoszenia są nadal tworzone i sprawdzane pod kątem kompletności, ale klient nigdy nie dostaje w tej sprawie wiadomości. Taka sama decyzja dla całego adresu lub domeny należy do ustawienia projektu „Nigdy nie pytaj tych nadawców”.'
+  text_helpdesk_info_request_sender_blacklist_info: 'Jeden wpis w wierszu: pełny adres, sama domena lub "@domena". Raporty kopii zapasowych, wiadomości z crona i alerty monitoringu to prawdziwe zgłoszenia, ale nikt za nimi nie odpowie na prośbę o uzupełnienie. Wiadomości, które w nagłówkach oznaczają się jako wygenerowane maszynowo, są pomijane automatycznie, nawet bez wpisu tutaj: Auto-Submitted, Precedence (bulk, list, junk), X-Auto-Response-Suppress, X-MS-Exchange-Generated-Message-Source oraz nagłówki X-Autoreply/X-Autorespond/X-Autoresponder. Powiadomienia o niedoręczeniu (NDR) nie są pomijane.'
+  text_helpdesk_info_request_keywords_info: 'Jeden termin w wierszu. Wiadomość musi zawierać co najmniej jeden z nich, inaczej jest uznawana za niekompletną. Puste wyłącza tę regułę.'
+  text_helpdesk_info_request_threshold_info: 'Ile reguł musi nie zostać spełnionych, zanim klient zostanie poproszony o uzupełnienie. 1 = już pierwsza niespełniona reguła wywołuje prośbę.'
+  text_helpdesk_info_request_ai_prompt_info: 'Model musi odpowiedzieć w formacie JSON ({"complete": true|false, "missing": [...]}). Każda nieczytelna odpowiedź jest uznawana za „kompletną”, więc wiadomość nie zostanie wysłana.'
+  text_helpdesk_info_request_subject_info: 'Makra są dozwolone. Puste = centralna wartość domyślna.'
+  text_helpdesk_info_request_body_info: 'Makra są dozwolone. {{missing_info}} wstawia listę brakujących informacji. Puste = centralna wartość domyślna.'
+  text_helpdesk_info_request_status_info: 'Opcjonalne, np. „Oczekuje na klienta”. Puste = status bez zmian. Statusy zamknięte nie są dostępne: zamknięcie zgłoszenia liczy się w SLA jednocześnie jako reakcja i rozwiązanie, a automatyczna prośba o uzupełnienie nie może tego robić.'
+  text_helpdesk_info_request_reason_too_short: 'Krótki opis problemu (co dokładnie nie działa?)'
+  text_helpdesk_info_request_reason_too_few_words: 'Kilka dodatkowych szczegółów dotyczących zgłoszenia'
+  text_helpdesk_info_request_reason_no_attachment: 'Zrzut ekranu lub komunikat błędu jako plik, jeśli jest dostępny'
+  text_helpdesk_info_request_reason_no_keyword: 'System, aplikacja lub urządzenie, którego dotyczy problem'
+  note_helpdesk_info_request_sent: 'Automatyczną prośbę o uzupełnienie wysłano do %{email}: pierwsza wiadomość nie zawierała wystarczających informacji.'
+  label_helpdesk_ai_stats_type_completeness: 'Sprawdzanie kompletności'
+
+  # Ticket statistics (tab "Ticket statistics", permission view_helpdesk_ticket_statistics)
+  label_helpdesk_ticket_statistics: 'Statystyki zgłoszeń'
+  permission_view_helpdesk_ticket_statistics: 'Podgląd statystyk zgłoszeń'
+  permission_view_helpdesk_kb: 'Podgląd bazy wiedzy'
+  permission_edit_helpdesk_kb: 'Edycja wpisów bazy wiedzy'
+  permission_manage_helpdesk_kb: 'Zarządzanie bazą wiedzy (usuwanie, przebudowa indeksu)'
+  label_helpdesk_ticket_stats_no_data: 'Brak zgłoszeń helpdesku w wybranym okresie.'
+  label_helpdesk_ticket_stats_basis: 'Podstawa czasu'
+  label_helpdesk_ticket_stats_basis_wall: 'Czas kalendarzowy'
+  label_helpdesk_ticket_stats_basis_business: 'Godziny pracy'
+  text_helpdesk_ticket_stats_basis_wall: 'Czasy trwania liczone w czasie kalendarzowym (całą dobę).'
+  text_helpdesk_ticket_stats_basis_business: "Czasy trwania uwzględniają tylko godziny pracy SLA projektu."
+  label_helpdesk_ticket_stats_reopened: 'Otwarte ponownie'
+  label_helpdesk_ticket_stats_reopen_count: 'ponowne otwarcia'
+  label_helpdesk_ticket_stats_awaiting_agent: 'Oczekuje na odpowiedź'
+  label_helpdesk_ticket_stats_one_touch: 'Rozwiązane jedną odpowiedzią'
+  label_helpdesk_ticket_stats_of_closed: 'z zamkniętych'
+  label_helpdesk_ticket_stats_time_in_status: 'Czas w statusie'
+  label_helpdesk_ticket_stats_status: 'Status'
+  label_helpdesk_ticket_stats_passed_through: 'Zgłoszenia'
+  label_helpdesk_ticket_stats_initial: 'Początkowy'
+  label_helpdesk_ticket_stats_currently_in: 'Obecnie'
+  label_helpdesk_ticket_stats_segments: 'Zakończone pobyty'
+  label_helpdesk_ticket_stats_mean: 'Średnia'
+  text_helpdesk_ticket_stats_dwell_note: 'Do czasów trwania liczą się tylko zakończone pobyty (zgłoszenie przeszło dalej); „obecnie” to liczba zgłoszeń, które są w tym statusie w tej chwili.'
+  label_helpdesk_ticket_stats_conversation: 'Długość konwersacji'
+  label_helpdesk_ticket_stats_incoming: 'Wiadomości przychodzące'
+  label_helpdesk_ticket_stats_agent_replies: 'Odpowiedzi agentów'
+  label_helpdesk_ticket_stats_automated: 'Wiadomości automatyczne'
+  label_helpdesk_ticket_stats_dist_0: 'brak wiadomości'
+  label_helpdesk_ticket_stats_dist_1: '1 wiadomość'
+  label_helpdesk_ticket_stats_dist_2: '2 wiadomości'
+  label_helpdesk_ticket_stats_dist_3_5: '3–5 wiadomości'
+  label_helpdesk_ticket_stats_dist_6_10: '6–10 wiadomości'
+  label_helpdesk_ticket_stats_dist_gt_10: 'ponad 10'
+  label_helpdesk_ticket_stats_by_agent: 'Według agenta'
+  label_helpdesk_ticket_stats_agent: 'Agent'
+  label_helpdesk_ticket_stats_assigned: 'Przypisane'
+  label_helpdesk_ticket_stats_replies: 'Odpowiedzi'
+  label_helpdesk_ticket_stats_closed_by: 'Zamknięte przez'
+  label_helpdesk_ticket_stats_unassigned: 'Nieprzypisane'
+  label_helpdesk_ticket_stats_deleted: 'usunięty'
+  label_helpdesk_ticket_stats_first_response: 'Pierwsza odpowiedź'
+  label_helpdesk_ticket_stats_resolution: 'Rozwiązanie'
+  text_helpdesk_ticket_stats_assigned_note: 'Przypisane, otwarte i zamknięte są liczone według bieżącej osoby przypisanej; odpowiedzi, pierwsza odpowiedź i zamknięcia – według użytkownika, który je wykonał.'
+  label_helpdesk_ticket_stats_by_customer: 'Według klienta'
+  label_helpdesk_ticket_stats_customer: 'Klient'
+  label_helpdesk_ticket_stats_company: 'Firma'
+  label_helpdesk_ticket_stats_no_contact: 'Bez kontaktu'
+  text_helpdesk_ticket_stats_top_customers: 'Klienci z największą liczbą zgłoszeń w tym okresie (pierwszych %{n}).'
+
+  # --- Customer-facing reply block (colours of the edit-form block) ---
+  label_helpdesk_reply_box: 'Blok odpowiedzi'
+  label_helpdesk_pick_color: 'Wybierz kolor'
+  label_helpdesk_reply_box_preview: 'Podgląd'
+  text_helpdesk_reply_box_info: 'Gdy odpowiedź jest włączona, pola wiadomości, edytor notatki i podgląd podpisu są wyświetlane jako jeden blok z ostrzegawczą ramką, aby było oczywiste, że ten tekst trafi do klienta. Oba kolory można nadpisać w każdym projekcie.'
+  field_helpdesk_reply_box_color: 'Kolor tła'
+  text_helpdesk_reply_box_color_info: 'Kolor bloku w zapisie hex, np. #edf2fa. Każda inna wartość oznacza powrót do domyślnej.'
+  text_helpdesk_reply_box_color_project_info: 'Pozostaw puste, aby użyć ustawienia centralnego (%{value}).'
+  field_helpdesk_reply_hazard_color: 'Kolor ramki ostrzegawczej'
+  text_helpdesk_reply_hazard_color_info: 'Kolor ukośnych pasów ostrzegawczych w zapisie hex, np. #e8a33d. Każda inna wartość oznacza powrót do domyślnej.'
+  text_helpdesk_reply_hazard_color_project_info: 'Pozostaw puste, aby użyć ustawienia centralnego (%{value}).'
+  # Redmine resolves attribute names in validation messages via field_<attr>.
+  field_reply_box_color: 'Kolor tła'
+  field_reply_hazard_color: 'Kolor ramki ostrzegawczej'
+  # --- Attachment blacklist (signature logos, icons, tracking pixels) ---
+  label_helpdesk_attachment_blacklist: 'Zablokowane załączniki'
+  text_helpdesk_attachment_blacklist_info: 'Zablokowane tu pliki są usuwane z przychodzących wiadomości tego projektu. Wpisy tworzy się przyciskiem „Zablokuj” obok załącznika w zgłoszeniu. Dopasowanie odbywa się po zawartości pliku (SHA-256), a nie po nazwie.'
+  label_helpdesk_blacklist_hits: 'Trafienia'
+  button_helpdesk_blacklist_attachment: 'Zablokuj'
+  label_helpdesk_blacklist_attachment_title: 'Zablokuj ten plik w tym projekcie (logo z podpisu, ikona, piksel śledzący) i usuń wszystkie jego kopie już dołączone do zgłoszeń.'
+  text_helpdesk_blacklist_confirm_one: "Zablokować „%{file}” w tym projekcie?\n\n1 załącznik zostanie usunięty, a ten sam plik w kolejnych wiadomościach nie będzie już dołączany."
+  text_helpdesk_blacklist_confirm_many: "Zablokować „%{file}” w tym projekcie?\n\nZałączniki do usunięcia: %{count}. Ten sam plik w kolejnych wiadomościach nie będzie już dołączany."
+  notice_helpdesk_attachment_blacklisted: '„%{file}” jest zablokowany w tym projekcie, usunięte załączniki: %{count}.'
+  field_helpdesk_blacklist_types: 'Typy plików do blokowania'
+  text_helpdesk_blacklist_types_info: 'Rozszerzenia (gif, png) lub typy MIME (image/gif, image/*), rozdzielone przecinkami. Tylko te pliki mają w zgłoszeniu przycisk „Zablokuj”, więc nie da się przypadkiem zablokować pliku .eml, .msg ani PDF. "*" dopuszcza każdy typ.'
+  text_helpdesk_blacklist_types_project_info: 'Pozostaw puste, aby użyć ustawienia centralnego (%{value}).'
+  field_helpdesk_blacklist_max_kb: 'Największy plik do zablokowania (KB)'
+  text_helpdesk_blacklist_max_kb_info: 'Powyżej tego rozmiaru przycisk jest ukryty. Logo z podpisów to największe pliki warte blokowania; zrzuty ekranu są już większe. 0 wyłącza limit.'
+  text_helpdesk_blacklist_max_kb_project_info: 'Pozostaw puste, aby użyć ustawienia centralnego (%{value} KB).'
+  text_helpdesk_blacklist_guard_info: 'Te dwa limity decydują, przy których załącznikach agent widzi przycisk „Zablokuj”. To zabezpieczenie przycisku, a nie filtr przychodzącej poczty. Każdy projekt może je nadpisać.'
+  error_helpdesk_blacklist_max_kb_invalid: 'Największy plik do zablokowania musi być liczbą całkowitą KB (0 wyłącza limit).'
+  error_helpdesk_attachment_not_blacklistable: '„%{file}” nie należy do typów plików, które można blokować, lub przekracza limit rozmiaru.'
+  error_helpdesk_attachment_unreadable: 'Nie udało się odczytać pliku, więc nie można go zablokować.'
+
+  # --- Texts the mailbox form, header bar, AI/Graph/Qdrant clients and phishing feeds used to hard-code ---
+  button_helpdesk_load_folders: "Wczytaj foldery"
+  text_helpdesk_load_folders_title: "Wczytaj listę folderów ze skrzynki"
+  label_helpdesk_show_folders: "Pokaż listę folderów"
+  text_helpdesk_no_folders_loaded: "Nie wczytano jeszcze folderów – użyj „%{button}”"
+  label_helpdesk_no_folders: "Brak folderów"
+  label_helpdesk_folder_quoted: "„%{name}”"
+  label_helpdesk_folder_create_option: "+ Utwórz %{name}"
+  label_helpdesk_loading_folders: "Wczytywanie folderów…"
+  label_helpdesk_creating_folders: "Tworzenie folderów…"
+  notice_helpdesk_folders_loaded: "Wczytane foldery: %{count}"
+  text_helpdesk_create_folders_confirm: "Foldery %{names} jeszcze nie istnieją. Utworzyć je teraz w skrzynce?"
+  error_helpdesk_folder_status: "Błąd: %{message}"
+  label_helpdesk_unknown_error: "nieznany"
+  error_helpdesk_network: "Błąd sieci"
+  label_helpdesk_x_attachments: "Załączniki: %{count}"
+  text_helpdesk_azure_hint_graph: "Skrzynki Graph, uprawnienia aplikacji (wymagana zgoda administratora)"
+  text_helpdesk_azure_hint_imap: "Skrzynki IMAP/SMTP (tylko aplikacja)"
+  text_helpdesk_azure_hint_policy: "Ogranicz aplikację do skrzynek helpdesku za pomocą zasad dostępu aplikacji (application access policy)"
+  error_helpdesk_ai_not_configured: "AI nie jest skonfigurowana (brak klucza API, modelu lub endpointu)"
+  error_helpdesk_embeddings_not_configured: "Embeddingi nie są skonfigurowane (brak klucza, modelu lub endpointu)"
+  error_helpdesk_rerank_not_configured: "Reranking nie jest skonfigurowany (brak klucza, modelu lub endpointu)"
+  error_helpdesk_ai_empty_response: "Pusta odpowiedź od dostawcy AI"
+  error_helpdesk_ai_request_failed: "Zapytanie AI nieudane (HTTP %{code})"
+  error_helpdesk_ai_response_unreadable: "Nieczytelna odpowiedź AI: %{message}"
+  error_helpdesk_ai_unreachable: "Usługa AI niedostępna: %{error}"
+  error_helpdesk_qdrant_request_failed: "Zapytanie Qdrant nieudane (HTTP %{code}): %{request} – %{body}"
+  error_helpdesk_qdrant_response_unreadable: "Nieczytelna odpowiedź Qdrant: %{message}"
+  error_helpdesk_graph_not_configured: "Helpdesk: nie skonfigurowano Tenant ID, Client ID lub klucza tajnego klienta"
+  error_helpdesk_graph_token_failed: "Żądanie tokenu nieudane: %{error}"
+  error_helpdesk_graph_request_failed: "Zapytanie Graph nieudane (%{code}): %{request}%{detail}"
+  error_helpdesk_graph_send_failed: "Wysyłka wiadomości MIME nieudana (%{code}): POST /sendMail%{detail}"
+  error_helpdesk_graph_folder_not_found: "Nie znaleziono folderu '%{folder}' w skrzynce %{mailbox}"
+  error_helpdesk_phishing_feed_empty: "Feed %{feed} jest pusty"
+  error_helpdesk_phishing_download_failed: "Pobieranie %{feed} nieudane (HTTP %{code})"
+  error_helpdesk_phishing_feed_unreadable: "Nieczytelny feed %{feed}: %{message}"
+  error_helpdesk_ai_empty_embedding: "Pusta odpowiedź embeddingu od dostawcy"
+  error_helpdesk_ai_empty_rerank: "Pusta odpowiedź rerankingu od dostawcy"
+  error_helpdesk_phishing_too_many_redirects: "Zbyt wiele przekierowań podczas pobierania %{feed}"
+  error_helpdesk_phishing_rate_limited: "Osiągnięto limit zapytań %{feed} (HTTP 429) – zwiększ interwał"
+
+  # Nested key, not the flat label_* convention: Redmine's My Page block selector
+  # looks the block label up as my.blocks.<partial name>.
+  my:
+    blocks:
+      helpdesk_awaiting_agent: 'Helpdesk: oczekuje na odpowiedź'
