@@ -44,7 +44,7 @@ h3. Features
 
 h3. Languages
 
-* User interface: English, German, Spanish, French, Italian and Portuguese (Portugal and Brazil); other languages fall back to English.
+* User interface: English, German, Spanish, French, Italian, Polish and Portuguese (Portugal and Brazil); other languages fall back to English.
 * Texts sent to customers keep their own language: the default autoresponder and follow-up texts and the AI answer drafts are German, and mailbox and project texts are free text.
 * Documentation: English and German.
 
