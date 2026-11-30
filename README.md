@@ -2046,8 +2046,8 @@ Test-ServicePrincipalAuthorization -Identity <object-id> -Resource "sales@exampl
 
 ## Languages
 
-The user interface ships in English, German, Spanish, French, Italian and Portuguese (`en`, `de`,
-`es`, `fr`, `it`, `pt`, `pt-BR`). Redmine shows each user the language set in their account, or the
+The user interface ships in English, German, Spanish, French, Italian, Polish and Portuguese (`en`, `de`,
+`es`, `fr`, `it`, `pl`, `pt`, `pt-BR`). Redmine shows each user the language set in their account, or the
 default language under *Administration » Settings » Display*; for any other language it falls back
 to English. This documentation is kept in English and German.
 

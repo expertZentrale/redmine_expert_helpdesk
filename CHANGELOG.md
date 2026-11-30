@@ -6,6 +6,12 @@
 > `CHANGELOG.de.md`. From here on, every change is recorded in **both** files (EN authoritative —
 > GitHub release notes are generated from this file).
 
+## [Unreleased]
+
+### Added
+
+- **Polish translation** (`config/locales/pl.yml`), using the terms of Redmine core's Polish locale.
+
 ## [0.26.0] - 2026-11-16
 
 ### Added
