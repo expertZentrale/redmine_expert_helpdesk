@@ -101,9 +101,10 @@ Do not build features directly on it.
 - **Never rewrite published history** (`main`, or any branch someone else has pulled). Rebase only
   your own un-pushed local commits.
 - **Credit outside contributors.** When a PR from outside the team adds a feature, a translation
-  or a fix, its CHANGELOG entry ends with `Contributed by [@login](https://github.com/login).`
-  (DE: `Beigetragen von …`) and links its issue and PR, so the release notes carry the credit. A
-  merged outside PR without an entry gets one in the next release at the latest.
+  or a fix, its CHANGELOG entry closes with `Contributed by [@login](https://github.com/login).`
+  (DE: `Beigetragen von …`), followed by links to the PR and, if there is one, its issue, so the
+  release notes carry the credit. A merged outside PR without an entry gets one in the next
+  release at the latest.
 
 ## Releases (tag-driven)
 
