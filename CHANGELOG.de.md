@@ -10,6 +10,8 @@
 ### Hinzugefügt
 
 - **Polnische Übersetzung** (`config/locales/pl.yml`), mit den Begriffen der polnischen Redmine-Übersetzung.
+  Beigetragen von [@DefenduShootingSociety](https://github.com/DefenduShootingSociety).
+  ([#71](https://github.com/expertZentrale/redmine_expert_helpdesk/pull/71))
 
 ## [0.26.0] - 2026-11-16
 
@@ -115,6 +117,9 @@
   clause*); MariaDB akzeptiert sie. Die Unterabfrage läuft jetzt über eine abgeleitete Tabelle, wie
   es Migration 063 bereits tut, sodass die Migration auch auf MySQL 8 durchläuft. Auf MariaDB ändert
   sich nichts.
+  Beigetragen von [@francescopotenziani](https://github.com/francescopotenziani).
+  ([#60](https://github.com/expertZentrale/redmine_expert_helpdesk/issues/60),
+  [#61](https://github.com/expertZentrale/redmine_expert_helpdesk/pull/61))
 
 ## [0.24.1] - 2026-11-04
 

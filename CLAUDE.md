@@ -92,6 +92,10 @@ do **not** develop features directly on it.
   branch + PR.
 - **Never rewrite published history** (`main`, or any branch someone else has pulled); rebase only
   your own un-pushed local commits.
+- **Credit outside contributors.** When a PR from outside the team adds a feature, a translation
+  or a fix, its CHANGELOG entry ends with `Contributed by [@login](https://github.com/login).`
+  (DE: `Beigetragen von …`) and links its issue and PR, so the release notes carry the credit. A
+  merged outside PR without an entry gets one in the next release at the latest.
 - After a feature merges to `main` and is ready to ship, bump `init.rb` + CHANGELOG and cut the tag
   (see *Releases* below).
 
