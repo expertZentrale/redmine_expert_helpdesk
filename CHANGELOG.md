@@ -11,6 +11,8 @@
 ### Added
 
 - **Polish translation** (`config/locales/pl.yml`), using the terms of Redmine core's Polish locale.
+  Contributed by [@DefenduShootingSociety](https://github.com/DefenduShootingSociety).
+  ([#71](https://github.com/expertZentrale/redmine_expert_helpdesk/pull/71))
 
 ## [0.26.0] - 2026-11-16
 
@@ -109,6 +111,9 @@
   (error 1093, *You can't specify target table ... for update in FROM clause*); MariaDB accepts it.
   The subquery now goes through a derived table, as migration 063 already does, so the migration
   runs on MySQL 8 as well. Nothing changes on MariaDB.
+  Contributed by [@francescopotenziani](https://github.com/francescopotenziani).
+  ([#60](https://github.com/expertZentrale/redmine_expert_helpdesk/issues/60),
+  [#61](https://github.com/expertZentrale/redmine_expert_helpdesk/pull/61))
 
 ## [0.24.1] - 2026-11-04
 
