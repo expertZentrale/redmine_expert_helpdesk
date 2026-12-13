@@ -76,6 +76,11 @@
       <span class="icon icon-attachment"><%= hd_icon_label('attachment') %></span>
       <%= link_to "#{l(:label_helpdesk_original_mail)} (#{number_to_human_size(inbound.eml_attachment.filesize)})",
           download_named_attachment_path(inbound.eml_attachment_id, inbound.eml_attachment.filename) %>
+      <%# Opens in a dialog (helpdesk_mail_headers.js, loaded by the sidebar) %>
+      <span class="hih-sep">&middot;</span>
+      <%= link_to l(:label_helpdesk_mail_headers), helpdesk_message_headers_path(inbound),
+          :class => 'hd-mail-headers-link',
+          :data  => { :loading => l(:label_loading), :close => l(:button_close) } %>
     </span>
   <% end %>
 
@@ -102,6 +107,7 @@
 }
 .helpdesk-issue-header a { color: #3a6699; }
 .hih-time { margin-left: auto; color: #888; white-space: nowrap; }
+.hih-sep { color: #aaa; margin: 0 2px; }
 .hih-addr-tag {
   display: inline-block;
   font-size: 0.85em;

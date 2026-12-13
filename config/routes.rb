@@ -162,6 +162,12 @@ RedmineApp::Application.routes.draw do
   get  'helpdesk/attachments/:attachment_id/blacklist/preview',
        :to => 'helpdesk_attachment_blacklists#preview', :as => 'blacklist_helpdesk_attachment_preview'
 
+  # Header block of an incoming mail's archived .eml (link next to "Original
+  # Email" on the ticket). Keyed by the mail log entry, not by the attachment:
+  # only incoming mail has an archived original.
+  get  'helpdesk/messages/:id/headers', :to => 'helpdesk_mail_headers#show',
+       :as => 'helpdesk_message_headers', :constraints => { :id => /\d+/ }
+
   # Quotes and answer templates for the note field (toolbar of the edit form)
   post 'issues/:issue_id/helpdesk_note_content', :to => 'helpdesk_note_content#create',
        :as => 'issue_helpdesk_note_content'

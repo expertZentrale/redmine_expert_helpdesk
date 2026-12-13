@@ -5,6 +5,18 @@
 > Die englische `CHANGELOG.md` ist maßgeblich und wird synchron gehalten. Diese deutsche Fassung
 > enthält zusätzlich die vollständige Historie vor dem 2026-07-24 (Einträge, die es nur auf Deutsch gibt).
 
+## [Unreleased]
+
+### Hinzugefügt
+
+- **Mail-Header am Ticket.** Neben *Original E-Mail* in der Info-Leiste und an jedem eingehenden
+  Journal öffnet der Link *Mail-Header* den Header-Block dieser Mail in einem Dialog, so wie er
+  empfangen wurde: `Received`-Kette, `Authentication-Results` (SPF/DKIM/DMARC), `Return-Path`,
+  `Reply-To`. Ein Kopier-Button legt ihn für einen Header-Analyzer in die Zwischenablage; in einem
+  neuen Tab geöffnet ist er eine eigene Seite. Gelesen wird nur der Header-Teil der archivierten
+  `.eml`, eine Mail mit großen Anhängen öffnet also genauso schnell. Sehen dürfen ihn Rollen mit
+  *Kundeninformationen anzeigen*, die auch die `.eml` herunterladen dürfen.
+
 ## [0.27.0] - 2026-11-30
 
 ### Hinzugefügt

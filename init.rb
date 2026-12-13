@@ -59,6 +59,7 @@ require File.expand_path('../lib/redmine_expert_helpdesk/attachment_blacklist', 
 require File.expand_path('../lib/redmine_expert_helpdesk/reply_images', __FILE__)
 require File.expand_path('../lib/redmine_expert_helpdesk/reply_box', __FILE__)
 require File.expand_path('../lib/redmine_expert_helpdesk/note_quoter', __FILE__)
+require File.expand_path('../lib/redmine_expert_helpdesk/mail_headers', __FILE__)
 require File.expand_path('../lib/redmine_expert_helpdesk/maintenance', __FILE__)
 require File.expand_path('../lib/redmine_expert_helpdesk/thread_scope', __FILE__)
 require File.expand_path('../lib/redmine_expert_helpdesk/handover', __FILE__)
@@ -221,7 +222,9 @@ Redmine::Plugin.register :redmine_expert_helpdesk do
       :helpdesk_init     => [:create],
       :helpdesk_note_content => [:create]
     }, :require => :member
-    permission :view_helpdesk_info, {}, :read => true
+    permission :view_helpdesk_info, {
+      :helpdesk_mail_headers => [:show]
+    }, :read => true
     permission :manage_helpdesk_contacts, {
       :helpdesk_contacts => [:index, :edit, :update, :destroy, :autocomplete,
                              :toggle_info_request]

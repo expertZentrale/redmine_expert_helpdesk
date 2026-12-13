@@ -488,6 +488,9 @@ en:
   permission_manage_helpdesk_contacts: Manage customer list
   label_helpdesk_mailbox: Mailbox
   label_helpdesk_original_mail: Original Email
+  label_helpdesk_mail_headers: "Mail headers"
+  text_helpdesk_mail_headers_truncated: "The header block is longer than %{size}; only its beginning is shown. The original email holds all of it."
+  error_helpdesk_mail_headers_unreadable: "The file of the original email could not be read."
   label_helpdesk_also_received_by: Also received by
   field_helpdesk_handover_enabled: 'Enable hand-over to other projects'
   text_helpdesk_handover_enabled_info: 'When a reply names the helpdesk address of another project, the ticket is created there directly instead of being mailed. Each project has to opt in as well (project settings, Helpdesk tab).'
