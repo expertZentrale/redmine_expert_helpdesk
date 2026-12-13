@@ -1,0 +1,46 @@
+<%# Header block of an incoming mail. Rendered bare into the dialog on the ticket
+    page (XHR), or with the layout when the link is opened in a tab of its own.
+    The header names are set in bold to find a line faster; the copy button
+    copies the text as received. %>
+<% unless request.xhr? %>
+  <% html_title l(:label_helpdesk_mail_headers), "##{@issue.id}" %>
+  <% content_for :header_tags do %>
+    <%= stylesheet_link_tag 'helpdesk_mail_headers', :plugin => 'redmine_expert_helpdesk' %>
+    <%= javascript_include_tag 'helpdesk_mail_headers', :plugin => 'redmine_expert_helpdesk' %>
+  <% end %>
+<% end %>
+<div class="hd-mail-headers">
+  <h2><%= l(:label_helpdesk_mail_headers) %></h2>
+  <p class="hd-mail-headers-meta">
+    <%# The mail's subject, not the ticket's: a reply's differs from it. %>
+    <%= link_to_issue @issue, :subject => false %>
+    <% if @message.subject.present? %>
+      <strong class="hd-mail-headers-subject"><%= @message.subject %></strong>
+    <% end %>
+    <% if @message.sent_at %>
+      <span class="hd-mail-headers-time"><%= format_time(@message.sent_at) %></span>
+    <% end %>
+  </p>
+  <p class="hd-mail-headers-actions">
+    <% if @headers&.text.present? %>
+      <button type="button" class="hd-mail-headers-copy"
+              data-copied="<%= l(:notice_helpdesk_error_copied) %>"><%= l(:button_copy) %></button>
+    <% end %>
+    <%= link_to "#{l(:label_helpdesk_original_mail)} (#{number_to_human_size(@attachment.filesize)})",
+                download_named_attachment_path(@attachment, @attachment.filename) %>
+  </p>
+  <% if @headers.nil? %>
+    <p class="nodata"><%= l(:error_helpdesk_mail_headers_unreadable) %></p>
+  <% elsif @headers.text.blank? && !@headers.truncated? %>
+    <p class="nodata"><%= l(:label_no_data) %></p>
+  <% else %>
+    <% if @headers.truncated? %>
+      <p class="warning"><%= l(:text_helpdesk_mail_headers_truncated,
+                               :size => number_to_human_size(RedmineExpertHelpdesk::MailHeaders::MAX_BYTES)) %></p>
+    <% end %>
+    <%# Empty when the very first line alone ran past the limit. %>
+    <% if @headers.text.present? %>
+    <pre class="hd-mail-headers-text"><% @headers.text.each_line do |line| %><% name = line[/\A[!-9;-~]+(?=:)/] %><% if name %><strong><%= name %></strong><%= line[name.length..] %><% else %><%= line %><% end %><% end %></pre>
+    <% end %>
+  <% end %>
+</div>

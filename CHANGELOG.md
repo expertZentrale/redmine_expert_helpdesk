@@ -6,6 +6,18 @@
 > `CHANGELOG.de.md`. From here on, every change is recorded in **both** files (EN authoritative —
 > GitHub release notes are generated from this file).
 
+## [Unreleased]
+
+### Added
+
+- **Mail headers on the ticket.** Next to *Original Email* in the info bar and on every incoming
+  journal, a *Mail headers* link opens the header block of that mail in a dialog, as received:
+  `Received` chain, `Authentication-Results` (SPF/DKIM/DMARC), `Return-Path`, `Reply-To`. A copy
+  button puts it on the clipboard for a header analyzer; opened in a new tab it is a page of its
+  own. Only the header part of the archived `.eml` is read, so a mail with large attachments opens
+  just as fast. Who may see it: roles with *View customer information* that may also download the
+  `.eml`.
+
 ## [0.27.0] - 2026-11-30
 
 ### Added

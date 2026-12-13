@@ -741,6 +741,15 @@ angehängt) wird zusätzlich ein Download-Link am Anfang des Journalkommentars
 eingefügt, sodass die originale Mail direkt aus dem Ticket-Verlauf geöffnet
 werden kann.
 
+**Mail-Header.** Neben jedem Link *Original E-Mail* (Info-Leiste und eingehende
+Journale) zeigt der Link *Mail-Header* den Header-Block dieser Mail in einem
+Dialog, genau so wie er empfangen wurde – `Received`-Kette,
+`Authentication-Results` (SPF/DKIM/DMARC), `Return-Path`, `Reply-To` – mit
+Kopier-Button für einen Header-Analyzer. In einem neuen Tab geöffnet
+(`/helpdesk/messages/<id>/headers`) ist er eine eigene Seite. Gelesen wird nur
+der Header-Teil der `.eml` (höchstens 256 KB), nie die Anhänge. Nötig sind
+*Kundeninformationen anzeigen* und das Recht, die `.eml` selbst herunterzuladen.
+
 Nach jedem neuen Anhang sucht Redmine eine gleiche, bereits gespeicherte Datei
 (gleicher Digest und gleiche Größe). Weil jede Mail mindestens einen Anhang
 anlegt, ergänzt das Plugin dafür einen Index auf `attachments (digest, filesize)`
@@ -1003,7 +1012,7 @@ Aktualisierung](docs/screenshots/de/10-contact-profile.png)
 ### Kontaktanzeige auf der Ticketseite
 
 - **Info-Leiste** unterhalb der Ticket-Felder: Name, E-Mail und Firma des
-  Absenders, Link zur EML-Originaldatei. Ging die Erst-Mail auch an weitere
+  Absenders, Link zur EML-Originaldatei und daneben *Mail-Header* (siehe unten). Ging die Erst-Mail auch an weitere
   Personen, zählt eine Pille `An +1 | CC +2` diese (alle außer dem empfangenden
   Postfach); Hover oder Klick listet alle An-/CC-Adressen, das eigene Postfach
   ist markiert. Eingehende Antworten tragen dieselbe Pille in ihrer

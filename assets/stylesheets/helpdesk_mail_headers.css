@@ -1,0 +1,50 @@
+/* Header block of an incoming mail: dialog on the ticket page and page of its own. */
+
+dialog.hd-mail-headers-dialog {
+  width: min(960px, 92vw);
+  max-height: 86vh;
+  padding: 0;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+dialog.hd-mail-headers-dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+
+.hd-mail-headers-dialog .hd-mail-headers-body {
+  padding: 4px 18px 14px;
+  max-height: 86vh;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.hd-mail-headers-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #777;
+  cursor: pointer;
+}
+.hd-mail-headers-close:hover { color: #222; }
+
+.hd-mail-headers-meta { margin: 0 0 6px; color: #555; }
+.hd-mail-headers-time { margin-left: 8px; color: #888; white-space: nowrap; }
+.hd-mail-headers-actions { display: flex; align-items: center; gap: 12px; margin: 6px 0 8px; }
+
+/* DKIM signatures and ARC seals run to several hundred characters without a
+   space: wrap them instead of scrolling sideways. */
+.hd-mail-headers-text {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 0.85em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+.hd-mail-headers-dialog .hd-mail-headers-text { max-height: 62vh; overflow: auto; }

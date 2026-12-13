@@ -488,6 +488,9 @@ de:
   permission_manage_helpdesk_contacts: Kundenliste verwalten
   label_helpdesk_mailbox: Postfach
   label_helpdesk_original_mail: Original E-Mail
+  label_helpdesk_mail_headers: "Mail-Header"
+  text_helpdesk_mail_headers_truncated: "Der Header-Block ist länger als %{size}, angezeigt wird nur sein Anfang. Die Original-E-Mail enthält ihn vollständig."
+  error_helpdesk_mail_headers_unreadable: "Die Datei der Original-E-Mail konnte nicht gelesen werden."
   label_helpdesk_also_received_by: Auch zugestellt an
   field_helpdesk_handover_enabled: 'Übergabe an andere Projekte aktivieren'
   text_helpdesk_handover_enabled_info: 'Nennt eine Antwort die Helpdesk-Adresse eines anderen Projekts, wird das Ticket dort direkt angelegt statt per Mail zugestellt. Jedes Projekt muss zusätzlich zustimmen (Projekteinstellungen, Reiter Helpdesk).'

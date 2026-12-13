@@ -488,6 +488,9 @@ pl:
   permission_manage_helpdesk_contacts: Zarządzanie listą klientów
   label_helpdesk_mailbox: Skrzynka pocztowa
   label_helpdesk_original_mail: Oryginalna wiadomość
+  label_helpdesk_mail_headers: "Nagłówki wiadomości"
+  text_helpdesk_mail_headers_truncated: "Blok nagłówków przekracza %{size}; pokazano tylko jego początek. Oryginalna wiadomość zawiera go w całości."
+  error_helpdesk_mail_headers_unreadable: "Nie udało się odczytać pliku oryginalnej wiadomości."
   label_helpdesk_also_received_by: Otrzymali również
   field_helpdesk_handover_enabled: 'Włącz przekazywanie do innych projektów'
   text_helpdesk_handover_enabled_info: 'Gdy odpowiedź jest zaadresowana do adresu helpdesku innego projektu, zgłoszenie jest tworzone bezpośrednio tam, zamiast wysyłać wiadomość. Każdy projekt musi też wyrazić na to zgodę (ustawienia projektu, karta Helpdesk).'
