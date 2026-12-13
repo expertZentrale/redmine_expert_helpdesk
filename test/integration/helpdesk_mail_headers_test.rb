@@ -98,6 +98,20 @@ class HelpdeskMailHeadersTest < Redmine::IntegrationTest
     assert_select 'button.hd-mail-headers-copy', 0
   end
 
+  # The first line alone is longer than the limit: nothing to show, but the
+  # notice says why and points at the original, rather than "no data".
+  def test_a_first_line_over_the_limit_shows_the_notice
+    File.binwrite(@eml.diskfile, "X-Huge: #{'x' * (RedmineExpertHelpdesk::MailHeaders::MAX_BYTES + 10)}\r\n\r\nBody\r\n")
+    log_user('jsmith', 'jsmith')
+    get headers_path
+
+    assert_response :success
+    assert_select '.hd-mail-headers p.warning', 1
+    assert_select '.hd-mail-headers p.nodata', 0
+    assert_select 'pre.hd-mail-headers-text', 0
+    assert_select 'button.hd-mail-headers-copy', 0
+  end
+
   # --- Who may look -----------------------------------------------------------
 
   def test_denied_without_view_helpdesk_info

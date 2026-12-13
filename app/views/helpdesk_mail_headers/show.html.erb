@@ -31,13 +31,16 @@
   </p>
   <% if @headers.nil? %>
     <p class="nodata"><%= l(:error_helpdesk_mail_headers_unreadable) %></p>
-  <% elsif @headers.text.blank? %>
+  <% elsif @headers.text.blank? && !@headers.truncated? %>
     <p class="nodata"><%= l(:label_no_data) %></p>
   <% else %>
     <% if @headers.truncated? %>
       <p class="warning"><%= l(:text_helpdesk_mail_headers_truncated,
                                :size => number_to_human_size(RedmineExpertHelpdesk::MailHeaders::MAX_BYTES)) %></p>
     <% end %>
+    <%# Empty when the very first line alone ran past the limit. %>
+    <% if @headers.text.present? %>
     <pre class="hd-mail-headers-text"><% @headers.text.each_line do |line| %><% name = line[/\A[!-9;-~]+(?=:)/] %><% if name %><strong><%= name %></strong><%= line[name.length..] %><% else %><%= line %><% end %><% end %></pre>
+    <% end %>
   <% end %>
 </div>

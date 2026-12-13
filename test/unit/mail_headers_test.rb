@@ -51,9 +51,27 @@ class MailHeadersTest < ActiveSupport::TestCase
   end
 
   def test_a_file_without_any_line_break_is_not_read_whole
-    result = extract('x' * (MailHeaders::MAX_BYTES * 3))
+    io = StringIO.new('x' * (MailHeaders::MAX_BYTES * 3))
+    result = MailHeaders.extract(io)
 
-    assert_operator result.text.bytesize, :<=, MailHeaders::MAX_BYTES
+    assert result.truncated?
+    assert_equal '', result.text, 'no part of a line the limit cut off'
+    assert_operator io.pos, :<=, MailHeaders::MAX_BYTES
+  end
+
+  # A single header line longer than the limit is left out whole, with the
+  # lines before it kept, rather than shown up to the point the limit cut it.
+  def test_an_oversized_line_is_left_out_not_cut
+    result = extract("From: a@example.com\r\nX-Huge: #{'x' * (MailHeaders::MAX_BYTES + 10)}\r\nTo: b@example.com\r\n\r\n")
+
+    assert result.truncated?
+    assert_equal "From: a@example.com\n", result.text
+  end
+
+  def test_a_header_block_ending_without_a_line_break_is_complete
+    result = extract("From: a@example.com\r\nTo: b@example.com")
+
+    assert_not result.truncated?
   end
 
   def test_utf8_headers_are_kept_and_invalid_bytes_replaced

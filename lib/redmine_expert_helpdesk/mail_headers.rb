@@ -38,11 +38,13 @@ module RedmineExpertHelpdesk
       buffer = String.new(:encoding => Encoding::BINARY)
       truncated = false
       # The limit caps a single line as well, so a file without any line break
-      # is not read whole either.
+      # is not read whole either. A line it cut off (no line end, more input
+      # behind it) is left out rather than shown in part: the block is only
+      # ever cut between lines.
       io.each_line("\n", MAX_BYTES) do |line|
         break if line == "\n" || line == "\r\n"
 
-        if buffer.bytesize + line.bytesize > MAX_BYTES
+        if buffer.bytesize + line.bytesize > MAX_BYTES || (!line.end_with?("\n") && !io.eof?)
           truncated = true
           break
         end
