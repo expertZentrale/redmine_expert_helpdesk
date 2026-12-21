@@ -1,0 +1,9 @@
+h3. Fixed
+
+* *A mail with raw umlauts in its subject no longer breaks the fetch.* Mail clients are supposed to encode non-ASCII header text (RFC 2047); a few send it raw. Over IMAP such a subject or sender name reached the database as invalid UTF-8: the mail log entry was refused, the fetch answered with an error 500 and the mail went to the failed folder, sometimes after its ticket had already been created, sometimes without one. Raw header text is now read as UTF-8 where it is valid and as Windows-1252 otherwise, before anything is stored or handed to Redmine. The @.eml@ attached to the ticket keeps the mail as received.
+
+h3. Upgrade notes
+
+No migrations, no new settings, no new permissions. Replace the plugin directory and restart Redmine. If the plugin is copied into a Docker image, rebuild the image before restarting the container; a restart alone keeps running the old code.
+
+Mail that failed this way before the upgrade sits in the mailbox's failed folder. Check whether a ticket was already created for it before moving it back to the inbox, or it will arrive twice.
