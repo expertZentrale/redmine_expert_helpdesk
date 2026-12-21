@@ -1,0 +1,63 @@
+<%# What the header says, read and checked: addresses and subject with encoded
+    words decoded, the receiving server's authentication verdict, and how long
+    the mail took to reach the ticket. A header the mail lacks has no row. %>
+<% auth = summary.auth %>
+<% if auth.failed? %>
+  <div class="hd-mail-auth-alert"><%= hd_mail_auth_failures(auth) %></div>
+<% end %>
+<table class="hd-mail-headers-fields">
+  <% [[:field_helpdesk_mail_from, summary.from],
+      [:field_helpdesk_mail_reply_to, summary.reply_to],
+      [:field_helpdesk_mail_to, summary.to],
+      [:field_helpdesk_mail_cc, summary.cc],
+      [:field_helpdesk_mail_subject, summary.subject],
+      [:field_helpdesk_mail_mailer, summary.mailer]].each do |label, value| %>
+    <% next if value.blank? %>
+    <tr>
+      <th><%= l(label) %>:</th>
+      <td>
+        <% if label == :field_helpdesk_mail_reply_to && summary.reply_to_foreign %>
+          <span class="hd-mail-marked"><%= value %></span>
+          <span class="hd-mail-marked-note"><%= l(:text_helpdesk_mail_reply_to_foreign) %></span>
+        <% else %>
+          <%= value %>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+  <% if summary.message_id %>
+    <tr>
+      <th><%= l(:field_helpdesk_mail_message_id) %>:</th>
+      <td><code><%= summary.message_id %></code></td>
+    </tr>
+  <% end %>
+  <tr>
+    <th><%= l(:field_helpdesk_mail_authenticity) %>:</th>
+    <td>
+      <% if auth.present? %>
+        <span class="hd-mail-auth-badges">
+          <%= hd_mail_auth_badge('SPF', auth.spf) %>
+          <%= hd_mail_auth_badge('DKIM', auth.dkim) %>
+          <%= hd_mail_auth_badge('DMARC', auth.dmarc) %>
+        </span>
+        <span class="hd-mail-headers-note"><%= hd_mail_auth_source(auth) %></span>
+      <% else %>
+        <span class="hd-mail-headers-note"><%= l(:text_helpdesk_mail_auth_missing) %></span>
+      <% end %>
+    </td>
+  </tr>
+  <% if summary.transit %>
+    <tr>
+      <th><%= l(:field_helpdesk_mail_transit) %>:</th>
+      <td>
+        <% if summary.route_marked? %>
+          <span class="hd-mail-marked"><%= hd_mail_duration(summary.transit) %></span>
+          <span class="hd-mail-marked-note"><%= l(:text_helpdesk_mail_transit_marked) %></span>
+        <% else %>
+          <%= hd_mail_duration(summary.transit) %>
+          <span class="hd-mail-headers-note hd-mail-headers-note-inline"><%= l(:text_helpdesk_mail_transit) %></span>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+</table>

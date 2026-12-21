@@ -1,0 +1,122 @@
+/* Header block of an incoming mail: dialog on the ticket page and page of its own. */
+
+dialog.hd-mail-headers-dialog {
+  width: min(960px, 92vw);
+  max-height: 86vh;
+  padding: 0;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+dialog.hd-mail-headers-dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+
+.hd-mail-headers-dialog .hd-mail-headers-body {
+  padding: 4px 18px 14px;
+  max-height: 86vh;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.hd-mail-headers-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #777;
+  cursor: pointer;
+}
+.hd-mail-headers-close:hover { color: #222; }
+
+.hd-mail-headers-meta { margin: 0 0 6px; color: #555; }
+.hd-mail-headers-time { margin-left: 8px; color: #888; white-space: nowrap; }
+.hd-mail-headers-actions { display: flex; align-items: center; gap: 12px; margin: 6px 0 8px; }
+
+/* DKIM signatures and ARC seals run to several hundred characters without a
+   space: wrap them instead of scrolling sideways. */
+.hd-mail-headers-text {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 0.85em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+.hd-mail-headers-dialog .hd-mail-headers-text { max-height: 62vh; overflow: auto; }
+
+/* Tabs: overview, route, all headers. Buttons styled after Redmine's tabs,
+   whose own rules only apply under #content - the dialog is outside it. */
+.hd-mail-headers-tabs {
+  display: flex;
+  gap: 2px;
+  margin: 10px 0 12px;
+  border-bottom: 1px solid var(--oc-gray-4, #ccc);
+}
+.hd-mail-headers-tabs button {
+  margin: 0 0 -1px;
+  padding: 5px 12px;
+  border: 1px solid var(--oc-gray-3, #ddd);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--oc-gray-1, #f3f4f6);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.hd-mail-headers-tabs button.selected {
+  border-color: var(--oc-gray-4, #ccc);
+  border-bottom: 1px solid var(--oc-white, #fff);
+  background: var(--oc-white, #fff);
+  font-weight: bold;
+}
+.hd-mail-route-mark { color: #c88b00; font-size: 0.8em; }
+
+.hd-mail-headers-fields { border-collapse: collapse; width: 100%; }
+.hd-mail-headers-fields th {
+  width: 150px;
+  padding: 4px 16px 4px 0;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.hd-mail-headers-fields td { padding: 4px 0; vertical-align: top; overflow-wrap: anywhere; }
+.hd-mail-headers-note { color: var(--oc-gray-6, #777); font-size: 0.9em; }
+.hd-mail-headers-fields .hd-mail-headers-note { display: block; margin-top: 4px; }
+.hd-mail-headers-fields td > .hd-mail-headers-note:only-child { margin-top: 0; }
+.hd-mail-headers-fields .hd-mail-headers-note-inline { display: inline; margin-top: 0; }
+
+/* Checks and things worth a second look. Fixed tints with their own text
+   colour, so they read the same on light and dark themes. */
+.hd-mail-auth-badges { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.hd-mail-auth {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 10px;
+  font-size: 0.9em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.hd-mail-auth-pass { background: #e3f3e6; color: #1e6b33; }
+.hd-mail-auth-fail { background: #fde4e1; color: #a12a1f; }
+.hd-mail-auth-warn { background: #fff3cd; color: #7a5b00; }
+.hd-mail-auth-none { background: #eceef1; color: #555; }
+.hd-mail-auth-alert {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid #e0a29a;
+  border-radius: 3px;
+  background: #fdecea;
+  color: #8a1f14;
+}
+.hd-mail-marked { padding: 0 4px; background: #fff3cd; color: #5c4400; }
+.hd-mail-marked-note { color: #7a5b00; font-size: 0.9em; }
+
+table.hd-mail-route th,
+table.hd-mail-route td { vertical-align: top; text-align: left; }
+table.hd-mail-route .hd-mail-route-delay { text-align: right; white-space: nowrap; padding-right: 1.5em; }
+table.hd-mail-route tr.hd-mail-route-marked td { background: #fff8e1; color: #3d2e00; }

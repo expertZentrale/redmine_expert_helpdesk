@@ -1,0 +1,60 @@
+<%# The route from the Received lines, oldest first, between the Date header
+    and the helpdesk's fetch. Marked rows: a gap past MailHeaderSummary::SLOW_HOP,
+    or plain SMTP from a public address. %>
+<% day = hd_mail_route_day(summary) %>
+<table class="list hd-mail-route">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th><%= l(:label_helpdesk_mail_route_time) %></th>
+      <th><%= l(:field_helpdesk_mail_from) %></th>
+      <th><%= l(:field_helpdesk_mail_to) %></th>
+      <th class="hd-mail-route-delay"><%= l(:label_helpdesk_mail_route_delay) %></th>
+      <th><%= l(:label_helpdesk_mail_route_connection) %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if summary.sent_at %>
+      <tr>
+        <td></td>
+        <td><%= hd_mail_route_time(summary.sent_at, day) %></td>
+        <td colspan="4"><%= l(:label_helpdesk_mail_route_sent) %></td>
+      </tr>
+    <% end %>
+    <% summary.hops.each_with_index do |hop, index| %>
+      <tr class="<%= 'hd-mail-route-marked' if hop.marked? %>">
+        <td><%= index + 1 %></td>
+        <td><%= hd_mail_route_time(hop.time, day) %></td>
+        <td>
+          <%= hop.from_host %>
+          <% if hop.from_ip.present? && hop.from_ip != hop.from_host %>
+            <br><span class="hd-mail-headers-note"><%= hop.from_ip %></span>
+          <% end %>
+        </td>
+        <td><%= hop.by_host %></td>
+        <td class="hd-mail-route-delay"><%= hd_mail_duration(hop.delay) %></td>
+        <td>
+          <%= hop.protocol %>
+          <% unless hop.encrypted.nil? %>
+            <span class="hd-mail-headers-note">&middot;
+              <%= l(hop.encrypted ? :label_helpdesk_mail_route_encrypted : :label_helpdesk_mail_route_unencrypted) %></span>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+    <% if summary.fetched_at %>
+      <tr class="<%= 'hd-mail-route-marked' if RedmineExpertHelpdesk::MailHeaderSummary.slow?(summary.fetch_delay) %>">
+        <td></td>
+        <td><%= hd_mail_route_time(summary.fetched_at, day) %></td>
+        <td colspan="2"><%= l(:label_helpdesk_mail_route_fetched) %></td>
+        <td class="hd-mail-route-delay"><%= hd_mail_duration(summary.fetch_delay) %></td>
+        <td></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<% if summary.hops.empty? %>
+  <p class="nodata"><%= l(:text_helpdesk_mail_route_empty) %></p>
+<% end %>
+<p class="hd-mail-headers-note"><%= l(:text_helpdesk_mail_route_hint,
+                                      :minutes => RedmineExpertHelpdesk::MailHeaderSummary::SLOW_HOP / 60) %></p>
