@@ -1,0 +1,7 @@
+h3. Added
+
+* *Mail headers on the ticket.* Next to *Original Email* in the info bar and on every incoming mail in the history, a *Mail headers* link opens a dialog with three tabs. *Overview* shows sender, Reply-To, recipients, subject and mail client in readable form, the SPF, DKIM and DMARC results the receiving server recorded, and how long the mail took to reach the ticket; a failed check is red, with a warning above. *Route* lists the servers the mail passed, oldest first, with time, delay and whether the connection was encrypted. *All headers* is the header block exactly as received, with a copy button for a header analyzer. A Reply-To in another domain than the sender's, more than 10 minutes between two stations and plain SMTP from a public address are marked. Everything is read from the archived mail alone, without DNS or other lookups, and only its header part, so a mail with large attachments opens just as fast. Roles with *View customer information* that may also download the @.eml@ see it.
+
+h3. Upgrade notes
+
+No migrations, no new settings, no new permissions. Replace the plugin directory and restart Redmine. If the plugin is copied into a Docker image, rebuild the image before restarting the container; a restart alone keeps running the old code.
