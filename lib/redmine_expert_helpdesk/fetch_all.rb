@@ -133,14 +133,15 @@ module RedmineExpertHelpdesk
     rescue StandardError => e
       Rails.logger.error "Helpdesk: Abruf fuer #{mailbox.mailbox_address} fehlgeschlagen: #{e.message}"
       record_error(mailbox, e)
-      [{ :error => e.message }, MailProvider.service_unavailable?(e)]
+      [{ :error => MailProvider.utf8(e.message) }, MailProvider.service_unavailable?(e)]
     end
 
     # process_all records its outcome on the mailbox itself. An error raised out
     # of it (IMAP's session timeout) would leave the mailbox looking untried, and
     # so first in line on every run.
     def record_error(mailbox, error)
-      mailbox.update_columns(:last_error    => I18n.t(:error_helpdesk_fetch_failed, :message => error.message),
+      message = MailProvider.utf8(I18n.t(:error_helpdesk_fetch_failed, :message => error.message))
+      mailbox.update_columns(:last_error    => message,
                              :last_error_at => Time.current)
     rescue StandardError => e
       Rails.logger.warn "Helpdesk: Fehler fuer #{mailbox.mailbox_address} nicht gespeichert: #{e.message}"

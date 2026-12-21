@@ -5,6 +5,21 @@
 > Die englische `CHANGELOG.md` ist maßgeblich und wird synchron gehalten. Diese deutsche Fassung
 > enthält zusätzlich die vollständige Historie vor dem 2026-07-24 (Einträge, die es nur auf Deutsch gibt).
 
+## [Unreleased]
+
+### Behoben
+
+- **Eine Mail mit unkodierten Umlauten im Betreff bricht den Abruf nicht mehr ab.** Mailprogramme
+  sollen Nicht-ASCII-Text in Kopfzeilen kodieren (RFC 2047); einige schicken ihn roh. Über IMAP kam
+  ein solcher Betreff oder Absendername als ungültiges UTF-8 in der Datenbank an: MariaDB lehnte den
+  Eintrag im Mail-Protokoll ab, der Fehlertext mit dem Betreff wurde als letzter Fehler des Postfachs
+  ebenfalls abgelehnt, und der Abruf antwortete mit Fehler 500, während die Mail im Fehlerordner
+  landete (ihr Ticket war schon angelegt). Lieferte der Server die rohen Bytes auch in der ganzen
+  Mail aus, konnte Redmine nicht einmal das Ticket anlegen. Rohe Kopfzeilen werden jetzt als UTF-8
+  gelesen, wo sie gültig sind, sonst als Windows-1252: beim Abruf der Kopfzeilen und im Kopf der
+  ganzen Mail, bevor Redmine sie liest. Fehlertexte werden vor dem Speichern genauso bereinigt.
+  Die `.eml` am Ticket behält die Mail so, wie sie ankam.
+
 ## [0.28.0] - 2026-12-21
 
 ### Hinzugefügt

@@ -485,6 +485,13 @@ Ergebnis gezählt, und der Abruf setzt mit der nächsten Nachricht fort. Auch di
 (Phishing, Autoresponder, KI) sind nicht fatal: Sie protokollieren den Fehler und laufen weiter,
 statt die Verarbeitung abzubrechen.
 
+**Unkodierte Kopfzeilen**: Mailprogramme sollen Nicht-ASCII-Zeichen in Betreff und Absendername
+kodieren (RFC 2047); einige schicken sie roh. Solcher Text wird als UTF-8 gelesen, wo er gültig
+ist, sonst als Windows-1252 (der übliche Zeichensatz dieser Programme), bevor er gespeichert, in
+einer Fehlermeldung zitiert oder Redmine zum Anlegen des Tickets übergeben wird (nur der Kopf der
+Mail; der Text behält seinen angegebenen Zeichensatz). Ein Umlaut im Betreff lässt so weder die Mail
+noch den Abruf scheitern. Die `.eml` am Ticket behält die Mail so, wie sie ankam.
+
 ### Zuordnung von E-Mail-Antworten zu bestehenden Tickets
 
 Die Zuordnungsentscheidung selbst trifft **Redmines eigener `MailHandler`** – das Plugin stellt die

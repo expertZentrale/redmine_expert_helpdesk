@@ -88,6 +88,13 @@ flowchart TD
   abrufen* gesetzt ist. Microsoft Graph liest immer nur ungelesene Nachrichten.
 - Eine verarbeitete Mail wird als gelesen markiert und verschoben, sie wird also nie zweimal
   abgeholt.
+- **Rohe Zeichen im Header.** Betreff und Absendername sollten kodiert sein (RFC 2047); einige
+  Mailprogramme schicken sie roh. Bevor die Filter oder Redmines Mail-Handler eine Mail lesen, wird
+  ihr oberster Header zu UTF-8: Gültiges UTF-8 bleibt, wie es ist, jedes andere Byte wird als
+  Windows-1252 gelesen. Der Body behält den Zeichensatz, den er angibt, und die `.eml` am Ticket
+  behält die Mail so, wie sie ankam. Eine Fehlermeldung, die solche Bytes zitiert, etwa von der
+  Datenbank, wird genauso bereinigt, bevor sie zum letzten Fehler des Postfachs oder Teil der
+  Antwort des Abrufs wird, damit eine solche Mail nicht den ganzen Abruf scheitern lässt.
 - „Mail-Dienst ausgefallen“ heißt: Timeout, abgebrochene Verbindung oder eine Antwort mit HTTP 5xx
   oder 429 – kein Problem eines einzelnen Postfachs wie ein fehlender Ordner oder verweigerter
   Zugriff. Eine Nachricht, die so gescheitert ist, bevor Redmines Mail-Handler sie bekam, bleibt

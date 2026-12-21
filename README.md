@@ -466,6 +466,13 @@ mail never aborts the run — it lands in the failed folder, is counted in the r
 continues with the next message. Optional steps (phishing, autoresponder, AI) are likewise
 non-fatal: they log and move on rather than breaking ingestion.
 
+**Raw header text**: mail clients should encode non-ASCII characters in the subject and sender
+name (RFC 2047); a few send them raw. Such text is read as UTF-8 where it is valid and as
+Windows-1252 otherwise (the usual charset of these clients), before it is stored, quoted in an
+error message or handed to Redmine to create the ticket (only the mail's top-level header; the body
+keeps its declared charset), so an umlaut in the subject neither fails the mail nor the fetch. The
+`.eml` attached to the ticket keeps the mail as received.
+
 ### Matching email replies to existing tickets
 
 The matching decision itself is made by **Redmine's own `MailHandler`** — the plugin supplies the

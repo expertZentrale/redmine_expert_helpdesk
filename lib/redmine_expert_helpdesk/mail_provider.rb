@@ -79,6 +79,40 @@ module RedmineExpertHelpdesk
         value.to_s.strip.delete('<>')
       end
 
+      # Valid UTF-8 for text taken from a mail header. A header with raw 8-bit
+      # characters (no RFC 2047 encoding) reaches us as bytes: valid UTF-8 is
+      # kept as is, every byte that is not is read as Windows-1252, the usual
+      # charset of such mail (a superset of Latin-1). Without this, MariaDB
+      # refuses the subject ("Incorrect string value") and the whole fetch fails.
+      def utf8(value)
+        text = value.to_s
+        unless [Encoding::UTF_8, Encoding::US_ASCII, Encoding::BINARY].include?(text.encoding)
+          return text.encode(Encoding::UTF_8, :invalid => :replace, :undef => :replace)
+        end
+
+        text = text.dup.force_encoding(Encoding::UTF_8)
+        return text if text.valid_encoding?
+
+        text.scrub do |bytes|
+          bytes.force_encoding(Encoding::Windows_1252)
+               .encode(Encoding::UTF_8, :invalid => :replace, :undef => :replace, :replace => '?')
+        end
+      end
+
+      # #utf8 for the header block of a whole message. Redmine's MailHandler
+      # takes subject and sender from the MIME, not from the header fetch, so
+      # raw bytes there fail the ticket the same way. Only the top-level header
+      # is touched: the body's bytes belong to the charset its Content-Type
+      # declares. A header that is ASCII or valid UTF-8 comes back unchanged.
+      def utf8_header(mime)
+        raw = mime.to_s.b
+        split = raw.index(/\r?\n\r?\n/)
+        header = split ? raw[0...split] : raw
+        return mime if header.ascii_only? || header.dup.force_encoding(Encoding::UTF_8).valid_encoding?
+
+        utf8(header).b + (split ? raw[split..] : ''.b)
+      end
+
       # True when +error+ says the mail service itself is down or overloaded -
       # a timeout, a failed connection, HTTP 5xx or 429 - rather than that one
       # mailbox has a problem (folder missing, access denied, bad credentials).
