@@ -143,7 +143,8 @@ class RawHeaderCharsetTest < ActiveSupport::TestCase
   # The whole mail, not only the header fetch: Redmine's MailHandler reads
   # subject and sender from the MIME itself when it creates the ticket.
   def test_mail_with_raw_latin1_headers_creates_the_ticket
-    mime = "From: J\xFCrgen <kunde@example.org>\r\nTo: support-a@expert.local\r\n" \
+    set_tmp_attachments_directory
+    mime = "From: J\xFCrgen <kunde@example.org>\r\nTo: Support \xC4 <support-a@expert.local>\r\n" \
            "Subject: Drucker (wird gel\xF6scht)\r\nMessage-ID: <raw-3@example.org>\r\n" \
            "Content-Type: text/plain; charset=iso-8859-1\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" \
            "Gr\xFC\xDFe".b
@@ -151,9 +152,13 @@ class RawHeaderCharsetTest < ActiveSupport::TestCase
                                                  .process_all
 
     assert_empty result.errors
-    issue = HelpdeskMessage.find_by(:message_id => 'raw-3@example.org').issue
+    message = HelpdeskMessage.find_by(:message_id => 'raw-3@example.org')
+    issue = message.issue
     assert_equal 'Drucker (wird gelöscht)', issue.subject
     assert_includes issue.description, 'Grüße'
+    assert_includes message.recipient_to, 'support-a@expert.local'
+    # The archived .eml is the mail as received, raw bytes and all.
+    assert_equal mime, File.binread(Attachment.find(message.eml_attachment_id).diskfile)
   end
 
   # An error that quotes the raw bytes is stored as the mailbox's last error

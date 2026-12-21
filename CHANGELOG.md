@@ -18,7 +18,7 @@
   also returned the raw bytes in the whole mail, Redmine could not create the ticket either. Raw
   header text is now read as UTF-8 where it is valid and as Windows-1252 otherwise, both in the
   header fetch and in the mail's header block before Redmine reads it; error texts are cleaned the
-  same way before they are stored.
+  same way before they are stored. The `.eml` attached to the ticket keeps the mail as received.
 
 ## [0.27.0] - 2026-11-30
 

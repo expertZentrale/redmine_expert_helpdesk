@@ -490,7 +490,7 @@ kodieren (RFC 2047); einige schicken sie roh. Solcher Text wird als UTF-8 gelese
 ist, sonst als Windows-1252 (der übliche Zeichensatz dieser Programme), bevor er gespeichert, in
 einer Fehlermeldung zitiert oder Redmine zum Anlegen des Tickets übergeben wird (nur der Kopf der
 Mail; der Text behält seinen angegebenen Zeichensatz). Ein Umlaut im Betreff lässt so weder die Mail
-noch den Abruf scheitern.
+noch den Abruf scheitern. Die `.eml` am Ticket behält die Mail so, wie sie ankam.
 
 ### Zuordnung von E-Mail-Antworten zu bestehenden Tickets
 

@@ -18,6 +18,7 @@
   Mail aus, konnte Redmine nicht einmal das Ticket anlegen. Rohe Kopfzeilen werden jetzt als UTF-8
   gelesen, wo sie gültig sind, sonst als Windows-1252: beim Abruf der Kopfzeilen und im Kopf der
   ganzen Mail, bevor Redmine sie liest. Fehlertexte werden vor dem Speichern genauso bereinigt.
+  Die `.eml` am Ticket behält die Mail so, wie sie ankam.
 
 ## [0.27.0] - 2026-11-30
 

@@ -85,6 +85,13 @@ flowchart TD
 - **IMAP** reads all messages of the source folder, or only unread ones when *Only fetch unread
   mails* is set. Microsoft Graph always reads unread messages only.
 - A processed mail is marked as read and moved, so it is never picked up twice.
+- **Raw header text.** Subject and sender name should be encoded (RFC 2047); a few clients send
+  them raw. Before the filters or Redmine's mail handler read a mail, its top-level header is made
+  UTF-8: valid UTF-8 stays as it is, any other byte is read as Windows-1252. The body keeps the
+  charset it declares, and the `.eml` attached to the ticket keeps the mail as received. An error
+  text that quotes such bytes, from the database for instance, is cleaned the same way before it
+  becomes the mailbox's last error or part of the fetch's answer, so one such mail cannot fail the
+  whole fetch.
 - "The mail service failed" means a timeout, a broken connection, or an HTTP 5xx or 429 answer -
   not a problem of one mailbox such as a missing folder or denied access. A message that failed that
   way before Redmine's mail handler got it stays unread in the source folder; after the hand-off a

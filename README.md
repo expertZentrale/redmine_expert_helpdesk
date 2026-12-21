@@ -470,7 +470,8 @@ non-fatal: they log and move on rather than breaking ingestion.
 name (RFC 2047); a few send them raw. Such text is read as UTF-8 where it is valid and as
 Windows-1252 otherwise (the usual charset of these clients), before it is stored, quoted in an
 error message or handed to Redmine to create the ticket (only the mail's top-level header; the body
-keeps its declared charset), so an umlaut in the subject neither fails the mail nor the fetch.
+keeps its declared charset), so an umlaut in the subject neither fails the mail nor the fetch. The
+`.eml` attached to the ticket keeps the mail as received.
 
 ### Matching email replies to existing tickets
 

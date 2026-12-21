@@ -169,8 +169,11 @@ module RedmineExpertHelpdesk
         return
       end
 
-      # Before anything parses it: see MailProvider.utf8_header.
-      mime = MailProvider.utf8_header(@provider.message_mime(meta.id))
+      # Before anything parses it: see MailProvider.utf8_header. That returns a
+      # copy; the archived .eml keeps the bytes as received (archive_mime).
+      raw_mime = @provider.message_mime(meta.id)
+      mime = MailProvider.utf8_header(raw_mime)
+      archive_mime = raw_mime
 
       if auto_reply_filtered?(mime, sender)
         skip_message(meta, result, 'auto-reply filter')
@@ -195,6 +198,7 @@ module RedmineExpertHelpdesk
           phishing_hits = scan[:hits]
           phishing_suspicions = scan[:suspicions]
           mime = scan[:mime]
+          archive_mime = mime
           Rails.logger.warn "Helpdesk (#{@mailbox.mailbox_address}): #{phishing_hits.size} Phishing-URL(s) neutralisiert, " \
                             "#{phishing_suspicions.size} verschleierte(r) Link(s) markiert – #{subject.inspect} von #{sender}"
         end
@@ -203,11 +207,10 @@ module RedmineExpertHelpdesk
       # Thread markers pointing at another project's ticket are removed, so the
       # mail cannot leave this mailbox's project (see ThreadScope). Runs first:
       # every step below looks up the referenced ticket and must only find ours.
-      # The archived .eml keeps the headers as received (after phishing
-      # neutralisation, which is deliberate) - agents need the original subject
-      # and references to follow the conversation. Only MailHandler sees the
-      # rewritten copy.
-      archive_mime = mime
+      # The archived .eml (archive_mime, set above) keeps the headers as
+      # received (after phishing neutralisation, which is deliberate) - agents
+      # need the original subject and references to follow the conversation.
+      # Only MailHandler sees the rewritten copy.
       scope = thread_scope? ? ThreadScope.new(@mailbox.project).scrub(mime) : ThreadScope::Result.new(mime, [], false)
       if scope.changed
         Rails.logger.info "Helpdesk (#{@mailbox.mailbox_address}): thread markers of other projects removed " \
@@ -269,7 +272,8 @@ module RedmineExpertHelpdesk
 
         eml_author = (object.is_a?(Journal) ? object.user : issue.author) || User.anonymous
 
-        parsed_mail = Mail.read_from_string(archive_mime) rescue nil
+        # The archive may carry raw header bytes; To and Cc go to the database.
+        parsed_mail = Mail.read_from_string(MailProvider.utf8_header(archive_mime)) rescue nil
         msg = HelpdeskMessage.create!(
           :issue             => issue,
           :helpdesk_contact  => contact,
