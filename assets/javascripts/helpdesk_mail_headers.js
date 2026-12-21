@@ -109,6 +109,22 @@
     });
   }
 
+  // Overview, route, all headers: one panel at a time, in the dialog and on
+  // the page of its own alike.
+  function showTab(tab) {
+    var box = tab.closest('.hd-mail-headers');
+    if (!box) { return; }
+    var name = tab.getAttribute('data-tab');
+    box.querySelectorAll('.hd-mail-headers-tabs [data-tab]').forEach(function (other) {
+      var selected = other === tab;
+      other.classList.toggle('selected', selected);
+      other.setAttribute('aria-selected', selected ? 'true' : 'false');
+    });
+    box.querySelectorAll('.hd-mail-headers-tab').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-tab') !== name;
+    });
+  }
+
   document.addEventListener('click', function (event) {
     var target = event.target;
     if (!target || !target.closest) { return; }
@@ -122,6 +138,9 @@
       open(link);
       return;
     }
+
+    var tab = target.closest('.hd-mail-headers-tabs [data-tab]');
+    if (tab) { showTab(tab); return; }
 
     var button = target.closest('button.hd-mail-headers-copy');
     if (button) { copy(button); }

@@ -11,12 +11,17 @@
 ### Added
 
 - **Mail headers on the ticket.** Next to *Original Email* in the info bar and on every incoming
-  journal, a *Mail headers* link opens the header block of that mail in a dialog, as received:
-  `Received` chain, `Authentication-Results` (SPF/DKIM/DMARC), `Return-Path`, `Reply-To`. A copy
-  button puts it on the clipboard for a header analyzer; opened in a new tab it is a page of its
-  own. Only the header part of the archived `.eml` is read, so a mail with large attachments opens
-  just as fast. Who may see it: roles with *View customer information* that may also download the
-  `.eml`.
+  journal, a *Mail headers* link opens a dialog with three tabs. *Overview* shows sender, *Reply
+  to*, recipients, subject and mail client with encoded names decoded, the SPF/DKIM/DMARC verdict of
+  the receiving server's topmost `Authentication-Results` (a failed check in red with a warning
+  above), and how long the mail took to reach the ticket. *Route* lists the `Received` lines oldest
+  first with time, hosts, delay and connection, ending with the helpdesk's fetch. *All headers* is
+  the block as received, with a copy button for a header analyzer. Worth a second look and marked: a
+  *Reply to* in another domain than the sender's, more than 10 minutes between two stations, plain
+  SMTP from a public address. Everything comes from the archived mail alone, no DNS or other lookup.
+  Opened in a new tab the dialog is a page of its own. Only the header part of the archived `.eml`
+  is read, so a mail with large attachments opens just as fast. Who may see it: roles with *View
+  customer information* that may also download the `.eml`.
 
 ## [0.27.0] - 2026-11-30
 

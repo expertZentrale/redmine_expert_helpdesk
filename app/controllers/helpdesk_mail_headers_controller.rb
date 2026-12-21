@@ -9,12 +9,19 @@
 # it hands out. Ticket and project come from the mail log entry, never from a
 # parameter.
 class HelpdeskMailHeadersController < ApplicationController
+  helper :helpdesk_mail_headers
+
   before_action :find_message
   before_action :authorize
   before_action :require_visible_original
 
   def show
     @headers = RedmineExpertHelpdesk::MailHeaders.read(@attachment)
+    if @headers&.text.present?
+      # The helpdesk took the mail in when it wrote the mail log entry: the
+      # last station of the route.
+      @summary = RedmineExpertHelpdesk::MailHeaderSummary.build(@headers.text, :fetched_at => @message.created_at)
+    end
     render :layout => !request.xhr?
   end
 

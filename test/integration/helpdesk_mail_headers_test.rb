@@ -112,6 +112,50 @@ class HelpdeskMailHeadersTest < Redmine::IntegrationTest
     assert_select 'button.hd-mail-headers-copy', 0
   end
 
+  # Overview first, route and the raw block behind their tabs.
+  def test_three_tabs_overview_route_and_all_headers
+    log_user('jsmith', 'jsmith')
+    get headers_path, :xhr => true
+
+    assert_response :success
+    assert_select '.hd-mail-headers-tabs button[data-tab]', 3
+    assert_select '.hd-mail-headers-tabs button.selected[data-tab=overview]'
+    assert_select '.hd-mail-headers-tab[data-tab=overview]:not([hidden])'
+    assert_select '.hd-mail-headers-tab[data-tab=route][hidden]'
+    assert_select '.hd-mail-headers-tab[data-tab=all][hidden] pre.hd-mail-headers-text'
+    assert_select '.hd-mail-headers-tab[data-tab=all][hidden] button.hd-mail-headers-copy'
+
+    assert_select 'table.hd-mail-headers-fields td', :text => 'Kunde <kunde@example.com>'
+    assert_select 'table.hd-mail-headers-fields code', :text => 'customer-1@mail.example.com'
+    assert_select '.hd-mail-auth-pass', 3
+    assert_select '.hd-mail-auth-alert', 0
+    assert_includes response.body, 'mx.helpdesk.example'
+
+    assert_select 'table.hd-mail-route tbody tr' do |rows|
+      # Date header is missing: the hop and the helpdesk's fetch.
+      assert_equal 2, rows.size
+      assert_includes rows.first.text, 'mail.example.com'
+      assert_includes rows.first.text, '192.0.2.10'
+    end
+  end
+
+  def test_a_failed_check_and_a_foreign_reply_to_are_marked
+    File.binwrite(@eml.diskfile,
+                  "Authentication-Results: mx.helpdesk.example; spf=fail smtp.mailfrom=kunde-support.example;\r\n" \
+                  " dkim=none; dmarc=fail header.from=kunde-support.example\r\n" \
+                  "From: IT <it@kunde-support.example>\r\n" \
+                  "Reply-To: konto@post-mailbox.example\r\n" \
+                  "Subject: Postfach voll\r\n\r\nBody\r\n")
+    log_user('jsmith', 'jsmith')
+    get headers_path, :xhr => true
+
+    assert_response :success
+    assert_select '.hd-mail-auth-alert', :text => /kunde-support\.example/
+    assert_select '.hd-mail-auth-fail', 2
+    assert_select '.hd-mail-auth-none', 1
+    assert_select 'table.hd-mail-headers-fields .hd-mail-marked', :text => 'konto@post-mailbox.example'
+  end
+
   # --- Who may look -----------------------------------------------------------
 
   def test_denied_without_view_helpdesk_info

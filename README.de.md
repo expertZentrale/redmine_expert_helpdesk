@@ -742,13 +742,27 @@ eingefügt, sodass die originale Mail direkt aus dem Ticket-Verlauf geöffnet
 werden kann.
 
 **Mail-Header.** Neben jedem Link *Original E-Mail* (Info-Leiste und eingehende
-Journale) zeigt der Link *Mail-Header* den Header-Block dieser Mail in einem
-Dialog, genau so wie er empfangen wurde – `Received`-Kette,
-`Authentication-Results` (SPF/DKIM/DMARC), `Return-Path`, `Reply-To` – mit
-Kopier-Button für einen Header-Analyzer. In einem neuen Tab geöffnet
-(`/helpdesk/messages/<id>/headers`) ist er eine eigene Seite. Gelesen wird nur
-der Header-Teil der `.eml` (höchstens 256 KB), nie die Anhänge. Nötig sind
-*Kundeninformationen anzeigen* und das Recht, die `.eml` selbst herunterzuladen.
+Journale) öffnet der Link *Mail-Header* einen Dialog mit drei Reitern:
+
+- *Übersicht*: Absender, *Antwort an*, Empfänger, Betreff, Mailprogramm und
+  Message-ID, kodierte Namen lesbar gemacht; die Ergebnisse von SPF, DKIM und
+  DMARC aus dem obersten `Authentication-Results` (das der empfangende Server
+  hinzufügt; tiefere kamen mit der Mail und zählen nicht); wie lange die Mail
+  vom Abschicken bis zum Ticket unterwegs war. Eine fehlgeschlagene Prüfung ist
+  rot, mit Warnung darüber.
+- *Zustellweg*: die `Received`-Zeilen von der ältesten an, je mit Zeit, Servern,
+  Dauer und Verbindung, vom `Date`-Header bis zum Abruf durch den Helpdesk.
+- *Alle Header*: der Header-Block genau so, wie er empfangen wurde, mit
+  Kopier-Button für einen Header-Analyzer.
+
+Gelb markiert: *Antwort an* in einer anderen Domain als der des Absenders, mehr
+als 10 Minuten zwischen zwei Stationen, unverschlüsseltes SMTP von einer
+öffentlichen Adresse. Alles wird allein aus der archivierten Mail gelesen, ohne
+DNS oder andere Abfragen; die Ansicht zeigt also, was beim Empfang galt. In
+einem neuen Tab geöffnet (`/helpdesk/messages/<id>/headers`) ist der Dialog eine
+eigene Seite. Gelesen wird nur der Header-Teil der `.eml` (höchstens 256 KB),
+nie die Anhänge. Nötig sind *Kundeninformationen anzeigen* und das Recht, die
+`.eml` selbst herunterzuladen.
 
 Nach jedem neuen Anhang sucht Redmine eine gleiche, bereits gespeicherte Datei
 (gleicher Digest und gleiche Größe). Weil jede Mail mindestens einen Anhang

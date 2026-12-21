@@ -458,7 +458,10 @@ that order is what makes `safe_to_stop` trustworthy across pods.
   `helpdesk_mail_headers` (header block of an incoming mail's `.eml`, read by
   `RedmineExpertHelpdesk::MailHeaders` up to the first empty line; bare for the XHR dialog of
   `assets/javascripts/helpdesk_mail_headers.js`, with layout otherwise; `view_helpdesk_info` +
-  `Attachment#visible?`).
+  `Attachment#visible?`). Its *Overview* and *Route* tabs come from
+  `RedmineExpertHelpdesk::MailHeaderSummary`, which reads the same text only - no DNS, no
+  network - and trusts only the topmost `Authentication-Results`; the tabs are buttons
+  switched by that script, since Redmine's `render_tabs` CSS applies under `#content` only.
 - **`app/models/`** — `HelpdeskMailbox`, `HelpdeskContact`, `HelpdeskMessage` (in/out/init log +
   `.eml`, powers the activity feed), `HelpdeskRule`, `HelpdeskProjectSetting`,
   `HelpdeskSlaPriority`, `HelpdeskTicketInfo`, `HelpdeskPhishingUrl`.
