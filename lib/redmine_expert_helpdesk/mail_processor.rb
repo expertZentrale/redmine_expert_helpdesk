@@ -65,7 +65,7 @@ module RedmineExpertHelpdesk
         messages = Array(@provider.list_messages(limit))
       rescue StandardError => e
         @service_unavailable = MailProvider.service_unavailable?(e)
-        msg = I18n.t(:error_helpdesk_fetch_failed, :message => e.message)
+        msg = MailProvider.utf8(I18n.t(:error_helpdesk_fetch_failed, :message => e.message))
         Rails.logger.error "Helpdesk (#{@mailbox.mailbox_address}): #{msg}"
         @mailbox.update_columns(:last_error => msg, :last_error_at => Time.current)
         result.errors << { :subject => nil, :error => msg }
@@ -95,7 +95,9 @@ module RedmineExpertHelpdesk
           process_message(meta, result)
         rescue StandardError => e
           Rails.logger.error "Helpdesk: Fehler bei Nachricht #{meta.id} (#{@mailbox.mailbox_address}): #{e.message}"
-          result.errors << { :subject => meta.subject, :error => e.message }
+          # Both may carry raw header bytes (the database error quotes them):
+          # they go into last_error and the fetch's JSON answer.
+          result.errors << { :subject => MailProvider.utf8(meta.subject), :error => MailProvider.utf8(e.message) }
           unavailable = MailProvider.service_unavailable?(e)
           # The service failed, not the message. Before MailHandler saw the mail
           # nothing was stored: leave it unread for the next fetch instead of
@@ -139,8 +141,10 @@ module RedmineExpertHelpdesk
       # a ticket or note behind (see run_cycle).
       @handed_to_mail_handler = false
       sender = meta.from_address.to_s.downcase
-      sender_name = meta.from_name.to_s
-      subject = meta.subject.to_s
+      # Providers deliver UTF-8 already (ImapProvider#to_meta); this is the
+      # last line before both reach the database.
+      sender_name = MailProvider.utf8(meta.from_name)
+      subject = MailProvider.utf8(meta.subject)
 
       # Black-/Whitelist und Ignorieren-Regeln: Nachricht bleibt unangetastet liegen?
       # Nein – abgelehnte Mails werden ebenfalls verschoben, damit sie nicht

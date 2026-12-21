@@ -138,19 +138,22 @@ module RedmineExpertHelpdesk
 
       MailProvider::MessageMeta.new(
         :id                  => uid.to_s,
-        :subject             => parsed ? parsed.subject.to_s : '',
+        :subject             => MailProvider.utf8(parsed ? parsed.subject : ''),
         :from_address        => from_address(parsed),
-        :from_name           => from_name(parsed),
+        :from_name           => MailProvider.utf8(from_name(parsed)),
         :received_at         => received_at(data, parsed),
         :internet_message_id => MailProvider.normalize_message_id(parsed && parsed.message_id)
       )
     end
 
     # The mail gem gives us RFC-2047 decoding of Subject and From for free.
+    # The server hands the header over as bytes; raw 8-bit characters in it
+    # (a client that skipped RFC 2047) are made UTF-8 first, so the mail gem
+    # does not have to guess their charset.
     def parse_header(header)
       return nil if header.blank?
 
-      Mail.read_from_string(header.to_s)
+      Mail.read_from_string(MailProvider.utf8(header))
     rescue StandardError
       nil
     end
