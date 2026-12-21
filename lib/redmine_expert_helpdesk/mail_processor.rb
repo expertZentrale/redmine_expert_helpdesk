@@ -169,7 +169,8 @@ module RedmineExpertHelpdesk
         return
       end
 
-      mime = @provider.message_mime(meta.id)
+      # Before anything parses it: see MailProvider.utf8_header.
+      mime = MailProvider.utf8_header(@provider.message_mime(meta.id))
 
       if auto_reply_filtered?(mime, sender)
         skip_message(meta, result, 'auto-reply filter')

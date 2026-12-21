@@ -14,8 +14,10 @@
   encode non-ASCII header text (RFC 2047); a few send it raw. Over IMAP such a subject or sender name
   reached the database as invalid UTF-8: MariaDB refused the mail log entry, the error text quoting
   the subject was refused as the mailbox's last error too, and the fetch answered with an error 500
-  while the mail went to the failed folder (its ticket had already been created). Raw header text is
-  now read as UTF-8 where it is valid and as Windows-1252 otherwise, and error texts are cleaned the
+  while the mail went to the failed folder (its ticket had already been created). Where the server
+  also returned the raw bytes in the whole mail, Redmine could not create the ticket either. Raw
+  header text is now read as UTF-8 where it is valid and as Windows-1252 otherwise, both in the
+  header fetch and in the mail's header block before Redmine reads it; error texts are cleaned the
   same way before they are stored.
 
 ## [0.27.0] - 2026-11-30

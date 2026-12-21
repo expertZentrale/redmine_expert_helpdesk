@@ -487,9 +487,10 @@ statt die Verarbeitung abzubrechen.
 
 **Unkodierte Kopfzeilen**: Mailprogramme sollen Nicht-ASCII-Zeichen in Betreff und Absendername
 kodieren (RFC 2047); einige schicken sie roh. Solcher Text wird als UTF-8 gelesen, wo er gültig
-ist, sonst als Windows-1252 (der übliche Zeichensatz dieser Programme), bevor er gespeichert oder in
-einer Fehlermeldung zitiert wird. Ein Umlaut im Betreff lässt so weder die Mail noch den Abruf
-scheitern.
+ist, sonst als Windows-1252 (der übliche Zeichensatz dieser Programme), bevor er gespeichert, in
+einer Fehlermeldung zitiert oder Redmine zum Anlegen des Tickets übergeben wird (nur der Kopf der
+Mail; der Text behält seinen angegebenen Zeichensatz). Ein Umlaut im Betreff lässt so weder die Mail
+noch den Abruf scheitern.
 
 ### Zuordnung von E-Mail-Antworten zu bestehenden Tickets
 

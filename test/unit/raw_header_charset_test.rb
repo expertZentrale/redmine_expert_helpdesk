@@ -37,6 +37,23 @@ class RawHeaderCharsetTest < ActiveSupport::TestCase
     assert_equal '', Provider.utf8(nil)
   end
 
+  # --- MailProvider.utf8_header ------------------------------------------------
+
+  def test_utf8_header_converts_the_header_and_keeps_the_body_bytes
+    mime = "Subject: gel\xF6scht\r\nContent-Type: text/plain; charset=iso-8859-1\r\n\r\nGr\xFC\xDFe".b
+    out  = Provider.utf8_header(mime)
+
+    assert_equal "Subject: gel\xC3\xB6scht\r\nContent-Type: text/plain; charset=iso-8859-1\r\n\r\nGr\xFC\xDFe".b, out
+  end
+
+  def test_utf8_header_leaves_a_clean_mail_alone
+    ascii = "Subject: =?UTF-8?Q?gel=C3=B6scht?=\r\n\r\nGr\xFC\xDFe".b
+    utf8  = "Subject: gelöscht\r\n\r\nGr\xFC\xDFe".b
+
+    assert_same ascii, Provider.utf8_header(ascii)
+    assert_same utf8, Provider.utf8_header(utf8)
+  end
+
   # --- IMAP header -------------------------------------------------------------
 
   FetchData = Struct.new(:attr)
@@ -121,6 +138,22 @@ class RawHeaderCharsetTest < ActiveSupport::TestCase
     assert_empty result.errors
     assert_equal 1, result.processed
     assert_equal 'Drucker (wird gelöscht)', HelpdeskMessage.find_by(:message_id => 'raw-1@example.org').subject
+  end
+
+  # The whole mail, not only the header fetch: Redmine's MailHandler reads
+  # subject and sender from the MIME itself when it creates the ticket.
+  def test_mail_with_raw_latin1_headers_creates_the_ticket
+    mime = "From: J\xFCrgen <kunde@example.org>\r\nTo: support-a@expert.local\r\n" \
+           "Subject: Drucker (wird gel\xF6scht)\r\nMessage-ID: <raw-3@example.org>\r\n" \
+           "Content-Type: text/plain; charset=iso-8859-1\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" \
+           "Gr\xFC\xDFe".b
+    result = RedmineExpertHelpdesk::MailProcessor.new(@mailbox, FakeProvider.new([[raw_meta('raw-3@example.org'), mime]]))
+                                                 .process_all
+
+    assert_empty result.errors
+    issue = HelpdeskMessage.find_by(:message_id => 'raw-3@example.org').issue
+    assert_equal 'Drucker (wird gelöscht)', issue.subject
+    assert_includes issue.description, 'Grüße'
   end
 
   # An error that quotes the raw bytes is stored as the mailbox's last error

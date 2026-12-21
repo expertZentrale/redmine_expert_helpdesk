@@ -99,6 +99,20 @@ module RedmineExpertHelpdesk
         end
       end
 
+      # #utf8 for the header block of a whole message. Redmine's MailHandler
+      # takes subject and sender from the MIME, not from the header fetch, so
+      # raw bytes there fail the ticket the same way. Only the top-level header
+      # is touched: the body's bytes belong to the charset its Content-Type
+      # declares. A header that is ASCII or valid UTF-8 comes back unchanged.
+      def utf8_header(mime)
+        raw = mime.to_s.b
+        split = raw.index(/\r?\n\r?\n/)
+        header = split ? raw[0...split] : raw
+        return mime if header.ascii_only? || header.dup.force_encoding(Encoding::UTF_8).valid_encoding?
+
+        utf8(header).b + (split ? raw[split..] : ''.b)
+      end
+
       # True when +error+ says the mail service itself is down or overloaded -
       # a timeout, a failed connection, HTTP 5xx or 429 - rather than that one
       # mailbox has a problem (folder missing, access denied, bad credentials).

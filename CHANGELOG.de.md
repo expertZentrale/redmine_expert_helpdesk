@@ -14,8 +14,10 @@
   ein solcher Betreff oder Absendername als ungültiges UTF-8 in der Datenbank an: MariaDB lehnte den
   Eintrag im Mail-Protokoll ab, der Fehlertext mit dem Betreff wurde als letzter Fehler des Postfachs
   ebenfalls abgelehnt, und der Abruf antwortete mit Fehler 500, während die Mail im Fehlerordner
-  landete (ihr Ticket war schon angelegt). Rohe Kopfzeilen werden jetzt als UTF-8 gelesen, wo sie
-  gültig sind, sonst als Windows-1252, und Fehlertexte werden vor dem Speichern genauso bereinigt.
+  landete (ihr Ticket war schon angelegt). Lieferte der Server die rohen Bytes auch in der ganzen
+  Mail aus, konnte Redmine nicht einmal das Ticket anlegen. Rohe Kopfzeilen werden jetzt als UTF-8
+  gelesen, wo sie gültig sind, sonst als Windows-1252: beim Abruf der Kopfzeilen und im Kopf der
+  ganzen Mail, bevor Redmine sie liest. Fehlertexte werden vor dem Speichern genauso bereinigt.
 
 ## [0.27.0] - 2026-11-30
 
