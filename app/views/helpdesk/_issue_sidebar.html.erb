@@ -29,6 +29,13 @@
   show_ai_area = show_regen || kb_props.any? || show_kb_acts
 %>
 
+<%# Dialog behind the "Mail headers" links of the info bar and the journal badges.
+    Both render under the same gate as this card (contact + view_helpdesk_info). %>
+<% if eml_links.any? %>
+  <%= stylesheet_link_tag 'helpdesk_mail_headers', :plugin => 'redmine_expert_helpdesk' %>
+  <%= javascript_include_tag 'helpdesk_mail_headers', :plugin => 'redmine_expert_helpdesk' %>
+<% end %>
+
 <h3><%= l(:label_helpdesk_customer) %></h3>
 <div class="helpdesk-sidebar-card">
   <div class="hd-contact-name">
@@ -277,6 +284,7 @@
                                 :locals  => { :summary => HelpdeskMessage.recipient_summary(m) }).to_s.strip,
       :emlUrl    => (m.eml_attachment_id ? download_named_attachment_path(m.eml_attachment_id, m.eml_attachment.filename) : nil),
       :emlSize   => (m.eml_attachment_id ? number_to_human_size(m.eml_attachment.filesize) : nil),
+      :headersUrl => (m.eml_attachment_id ? helpdesk_message_headers_path(m) : nil),
       :sentAt    => (m.sent_at ? format_time(m.sent_at) : nil)
     }
   }.to_json %>;
@@ -398,6 +406,22 @@
       emlLink.href = msg.emlUrl;
       emlLink.textContent = '<%= j l(:label_helpdesk_original_mail) %>' + (msg.emlSize ? ' (' + msg.emlSize + ')' : '');
       wrap.appendChild(emlLink);
+    }
+
+    // Header block of this mail in a dialog (helpdesk_mail_headers.js)
+    if (msg.headersUrl) {
+      var dot = document.createElement('span');
+      dot.className = 'hd-sep-bar';
+      dot.textContent = '·';
+      wrap.appendChild(dot);
+
+      var headersLink = document.createElement('a');
+      headersLink.href = msg.headersUrl;
+      headersLink.className = 'hd-mail-headers-link';
+      headersLink.setAttribute('data-loading', '<%= j l(:label_loading) %>');
+      headersLink.setAttribute('data-close', '<%= j l(:button_close) %>');
+      headersLink.textContent = '<%= j l(:label_helpdesk_mail_headers) %>';
+      wrap.appendChild(headersLink);
     }
 
     if (msg.sentAt) {

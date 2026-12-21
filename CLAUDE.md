@@ -625,7 +625,14 @@ like `edit_helpdesk_kb`/`manage_helpdesk_kb` (`view_helpdesk_kb` is `:read`),
 meant for a "helpdesk manager" role; `view_helpdesk_ai_statistics` is global). Key ones:
 `helpdesk_fetch` (fetch button + `fetch_all` endpoint), `helpdesk_replies` (agent→customer
 replies, largest controller — handles MIME/CID inline images/transport choice),
-`helpdesk_mailboxes`, `helpdesk_contacts`, `helpdesk_init`, `helpdesk_project_settings`.
+`helpdesk_mailboxes`, `helpdesk_contacts`, `helpdesk_init`, `helpdesk_project_settings`,
+`helpdesk_mail_headers` (header block of an incoming mail's `.eml`, read by
+`RedmineExpertHelpdesk::MailHeaders` up to the first empty line; bare for the XHR dialog of
+`assets/javascripts/helpdesk_mail_headers.js`, with layout otherwise; `view_helpdesk_info` +
+`Attachment#visible?`). Its *Overview* and *Route* tabs come from
+`RedmineExpertHelpdesk::MailHeaderSummary`, which reads the same text only - no DNS, no
+network - and trusts only the topmost `Authentication-Results`; the tabs are buttons
+switched by that script, since Redmine's `render_tabs` CSS applies under `#content` only.
 
 ### Models (`app/models/`)
 `HelpdeskMailbox` (per-project mailbox config: provider, IMAP/SMTP + OAuth2 credentials, folders, filters, reply transport),

@@ -712,6 +712,27 @@ ticket), a download link is additionally inserted at the beginning of the
 journal comment so the original mail can be opened directly from the ticket
 history.
 
+**Mail headers.** Next to every *Original Email* link (info bar and incoming
+journals) a *Mail headers* link opens a dialog with three tabs:
+
+- *Overview*: sender, *Reply to*, recipients, subject, mail client and Message-ID,
+  encoded names decoded; the SPF, DKIM and DMARC results of the topmost
+  `Authentication-Results` (the one the receiving server adds; lower ones came
+  with the mail and are ignored); how long the mail took from sending to the
+  ticket. A failed check is red, with a warning above.
+- *Route*: the `Received` lines oldest first, each with time, hosts, delay and
+  connection, from the `Date` header to the helpdesk's fetch.
+- *All headers*: the header block exactly as received, with a copy button for a
+  header analyzer.
+
+Marked in yellow: a *Reply to* in another domain than the sender's, more than 10
+minutes between two stations, plain SMTP from a public address. All of it is
+read from the archived mail alone, with no DNS or other lookup, so it shows what
+held when the mail arrived. Opened in a new tab
+(`/helpdesk/messages/<id>/headers`) the dialog is a page of its own. Only the
+header part of the `.eml` is read (at most 256 KB), never the attachments. It
+needs *View customer information* and the right to download the `.eml` itself.
+
 After every new attachment Redmine looks for an identical stored file (same
 digest and file size). Since every mail creates at least one attachment, the
 plugin adds an index on `attachments (digest, filesize)` to Redmine's own table
@@ -965,7 +986,7 @@ update](docs/screenshots/en/10-contact-profile.png)
 ### Contact display on the ticket page
 
 - **Info bar** below the ticket fields: sender name, email and company, link
-  to the original EML file. If the initial mail was also addressed to other
+  to the original EML file and *Mail headers* next to it (see below). If the initial mail was also addressed to other
   people, a pill `To +1 | CC +2` counts them (everyone besides the receiving
   mailbox); hovering or clicking it lists every To/CC address, with our own
   mailbox marked. Incoming replies carry the same pill in their journal header.
